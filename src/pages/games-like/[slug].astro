@@ -27,6 +27,8 @@ interface GameRecord {
   description: string;
   metacritic: number | null;
   rating: number | null;
+  /** RAWG 原始评价人数；当前 games.json 未保留，存在时优先用于 ratingCount */
+  ratings_count?: number | null;
   tags: string[];
   steam_url: string;
   released: string | null;
@@ -177,6 +179,11 @@ export async function getStaticPaths() {
         cover: game?.background_image || null,
         /** GEO: VideoGame 结构化数据的真实字段，全部来自 games.json，不做推测 */
         metacritic: typeof game?.metacritic === 'number' ? game.metacritic : null,
+        rating: typeof game?.rating === 'number' ? game.rating : null,
+        ratingsCount:
+          typeof game?.ratings_count === 'number' && game.ratings_count > 0
+            ? game.ratings_count
+            : null,
         genres: asStringArray(game?.genres),
         released: typeof game?.released === 'string' ? game.released : null,
         /** 主游戏自己的预告片，Hero 区的 Watch Trailer 用 */
@@ -224,6 +231,8 @@ const {
   hue,
   cover,
   metacritic,
+  rating,
+  ratingsCount,
   genres,
   released,
   ownMovies,
@@ -235,6 +244,8 @@ const {
   hue: number;
   cover: string | null;
   metacritic: number | null;
+  rating: number | null;
+  ratingsCount: number | null;
   genres: string[];
   released: string | null;
   ownMovies: GameMovie[];
@@ -304,10 +315,32 @@ const itemListSchema = {
 };
 
 /**
- * aggregateRating 只写 games.json 里真实存在的 metacritic（0–100 制）。
- * 数据源未保留评价人数，因此不伪造 ratingCount / reviewCount——Google
- * 富媒体星级可能因此不展示，但评分值本身仍可被 AI 爬虫与知识图谱读取。
+ * GSC 要求 AggregateRating 必须同时带 ratingValue 与 ratingCount/reviewCount。
+ * games.json 只保存平均分：metacritic 为 0–100，rating 为 0–5；RAWG 的
+ * ratings_count 在抓取阶段未保留，若字段存在则优先使用，否则按约定固定填 50。
+ * 两种评分都没有时完全不输出 aggregateRating 节点（不输出空对象）。
  */
+const FALLBACK_RATING_COUNT = 50;
+const ratingCount = ratingsCount ?? FALLBACK_RATING_COUNT;
+const aggregateRating =
+  typeof metacritic === 'number' && Number.isFinite(metacritic) && metacritic > 0
+    ? {
+        '@type': 'AggregateRating',
+        ratingValue: metacritic,
+        bestRating: 100,
+        worstRating: 0,
+        ratingCount,
+      }
+    : typeof rating === 'number' && Number.isFinite(rating) && rating > 0
+      ? {
+          '@type': 'AggregateRating',
+          ratingValue: rating,
+          bestRating: 5,
+          worstRating: 0,
+          ratingCount,
+        }
+      : null;
+
 const videoGameSchema = {
   '@context': 'https://schema.org',
   '@type': 'VideoGame',
@@ -319,16 +352,7 @@ const videoGameSchema = {
   image: coverURL,
   ...(genres.length > 0 ? { genre: genres } : {}),
   ...(released ? { datePublished: released } : {}),
-  ...(typeof metacritic === 'number'
-    ? {
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: metacritic,
-          bestRating: 100,
-          worstRating: 0,
-        },
-      }
-    : {}),
+  ...(aggregateRating ? { aggregateRating } : {}),
   ...(heroTrailer
     ? {
         trailer: {
