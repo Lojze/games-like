@@ -11,14 +11,14 @@
     "story-rich",
     "exploration-driven"
   ],
+  "half-life-2": [
+    "atmospheric",
+    "story-rich"
+  ],
   "bioshock": [
     "atmospheric",
     "story-rich",
     "dark"
-  ],
-  "half-life-2": [
-    "atmospheric",
-    "story-rich"
   ],
   "divinity-original-sin-2": [
     "atmospheric",
@@ -56,11 +56,6 @@
     "atmospheric",
     "funny"
   ],
-  "the-elder-scrolls-iv-oblivion-game-of-the-year-edi": [
-    "atmospheric",
-    "story-rich",
-    "exploration-driven"
-  ],
   "bioshock-infinite": [
     "atmospheric",
     "story-rich",
@@ -73,24 +68,17 @@
   "quake": [
     "atmospheric"
   ],
+  "the-elder-scrolls-iv-oblivion-game-of-the-year-edi": [
+    "atmospheric",
+    "story-rich",
+    "exploration-driven"
+  ],
   "divinity-original-sin-enhanced-edition": [
     "story-rich"
   ],
   "divinity-original-sin-ii-definitive-edition": [
     "combat-focused",
     "exploration-driven"
-  ],
-  "persona-5-royal": [
-    "story-rich",
-    "emotional"
-  ],
-  "jet-set-radio-2012": [
-    "atmospheric"
-  ],
-  "mass-effect-2": [
-    "atmospheric",
-    "story-rich",
-    "narrative-choice"
   ],
   "god-of-war-2": [
     "atmospheric",
@@ -101,16 +89,28 @@
     "emotional",
     "punishing"
   ],
-  "half-life-alyx": [
-    "atmospheric",
-    "story-rich"
+  "jet-set-radio-2012": [
+    "atmospheric"
   ],
-  "grand-theft-auto-iii": [
+  "persona-5-royal": [
+    "story-rich",
+    "emotional"
+  ],
+  "mass-effect-2": [
+    "atmospheric",
+    "story-rich",
+    "narrative-choice"
+  ],
+  "half-life-alyx": [
     "atmospheric",
     "story-rich"
   ],
   "cut-the-rope": [
     "puzzle-heavy"
+  ],
+  "grand-theft-auto-iii": [
+    "atmospheric",
+    "story-rich"
   ],
   "hades-2018": [
     "atmospheric",
@@ -133,21 +133,15 @@
     "dark",
     "immersive"
   ],
-  "final-fantasy-vi": [
-    "story-rich",
-    "exploration-driven",
-    "emotional"
-  ],
   "the-walking-dead": [
     "atmospheric",
     "story-rich",
     "narrative-choice"
   ],
-  "threes": [
-    "cute",
-    "cozy",
-    "relaxing",
-    "puzzle-heavy"
+  "final-fantasy-vi": [
+    "story-rich",
+    "exploration-driven",
+    "emotional"
   ],
   "prune": [
     "relaxing",
@@ -155,10 +149,20 @@
     "linear",
     "emotional"
   ],
+  "threes": [
+    "cute",
+    "cozy",
+    "relaxing",
+    "puzzle-heavy"
+  ],
   "modern-warfare": [
     "atmospheric",
     "story-rich",
     "linear"
+  ],
+  "splinter-cell-chaos-theory": [
+    "atmospheric",
+    "story-rich"
   ],
   "okami-hd-da-shen-jue-jing-ban": [
     "atmospheric",
@@ -172,10 +176,6 @@
     "cozy",
     "narrative-choice"
   ],
-  "splinter-cell-chaos-theory": [
-    "atmospheric",
-    "story-rich"
-  ],
   "a-monsters-expedition": [
     "atmospheric",
     "funny",
@@ -186,22 +186,22 @@
     "relaxing",
     "surreal"
   ],
-  "braid": [
-    "atmospheric",
-    "story-rich",
-    "difficult"
+  "rome-total-war-collection": [
+    "atmospheric"
   ],
   "the-witcher-3-game-of-the-year": [
     "combat-focused",
     "exploration-driven"
   ],
+  "braid": [
+    "atmospheric",
+    "story-rich",
+    "difficult"
+  ],
   "forza-motorsport": [
     "cozy",
     "narrative-choice",
     "immersive"
-  ],
-  "rome-total-war-collection": [
-    "atmospheric"
   ],
   "grand-theft-auto-v": [
     "atmospheric",
@@ -210,16 +210,16 @@
   "team-fortress-2": [
     "funny"
   ],
+  "system-shock-2": [
+    "atmospheric",
+    "story-rich",
+    "immersive"
+  ],
   "journey": [
     "atmospheric",
     "story-rich",
     "exploration-driven",
     "cozy"
-  ],
-  "system-shock-2": [
-    "atmospheric",
-    "story-rich",
-    "immersive"
   ],
   "the-witcher-3-wild-hunt": [
     "atmospheric",
@@ -227,36 +227,34 @@
     "dark",
     "narrative-choice"
   ],
+  "dragon-quest-xi": [
+    "story-rich"
+  ],
   "splinter-cell": [
     "atmospheric",
     "difficult"
   ],
-  "fallout-3-game-of-the-year-edition": [
-    "atmospheric",
-    "story-rich",
-    "exploration-driven"
-  ],
-  "dragon-quest-xi": [
+  "disco-elysium": [
     "story-rich"
   ],
   "crysis": [
     "atmospheric",
     "story-rich"
   ],
-  "disco-elysium": [
-    "story-rich"
+  "fallout-3-game-of-the-year-edition": [
+    "atmospheric",
+    "story-rich",
+    "exploration-driven"
   ],
   "death-road-to-canada": [
     "funny",
     "difficult"
   ],
-  "nier-automata-game-of-the-yorha-edition": [
-    "atmospheric",
-    "story-rich",
-    "satisfying"
-  ],
   "tumblestone": [
     "puzzle-heavy"
+  ],
+  "ticket-to-ride": [
+    "cozy"
   ],
   "fez": [
     "atmospheric",
@@ -265,16 +263,10 @@
     "cozy",
     "relaxing"
   ],
-  "ticket-to-ride": [
-    "cozy"
-  ],
-  "resident-evil-2-2019": [
-    "atmospheric"
-  ],
-  "call-of-duty": [
+  "nier-automata-game-of-the-yorha-edition": [
     "atmospheric",
     "story-rich",
-    "linear"
+    "satisfying"
   ],
   "mark-of-the-ninja": [
     "atmospheric",
@@ -282,8 +274,25 @@
     "dark",
     "short-session"
   ],
+  "call-of-duty": [
+    "atmospheric",
+    "story-rich",
+    "linear"
+  ],
+  "resident-evil-2-2019": [
+    "atmospheric"
+  ],
   "freespace-2": [
     "story-rich"
+  ],
+  "batman-arkham-city-goty": [
+    "atmospheric",
+    "story-rich"
+  ],
+  "deus-ex-human-revolution-directors-cut": [
+    "atmospheric",
+    "story-rich",
+    "combat-focused"
   ],
   "dark-souls-ii": [
     "atmospheric",
@@ -291,16 +300,15 @@
     "difficult",
     "dark"
   ],
-  "deus-ex-human-revolution-directors-cut": [
-    "atmospheric",
-    "story-rich",
-    "combat-focused"
-  ],
-  "batman-arkham-city-goty": [
+  "batman-aa-goty": [
     "atmospheric",
     "story-rich"
   ],
-  "dragon-quest-xi-s-echoes-of-an-elusive-age-definit": [
+  "celeste": [
+    "story-rich"
+  ],
+  "the-longest-journey": [
+    "atmospheric",
     "story-rich",
     "funny"
   ],
@@ -314,6 +322,16 @@
     "emotional",
     "punishing"
   ],
+  "dragon-quest-xi-s-echoes-of-an-elusive-age-definit": [
+    "story-rich",
+    "funny"
+  ],
+  "dragon-age-origins": [
+    "atmospheric",
+    "story-rich",
+    "narrative-choice",
+    "satisfying"
+  ],
   "metal-gear-solid-v-the-phantom-pain": [
     "atmospheric",
     "story-rich",
@@ -324,32 +342,14 @@
     "story-rich",
     "exploration-driven"
   ],
-  "the-longest-journey": [
-    "atmospheric",
-    "story-rich",
-    "funny"
-  ],
-  "celeste": [
-    "story-rich"
-  ],
-  "batman-aa-goty": [
-    "atmospheric",
-    "story-rich"
-  ],
-  "dragon-age-origins": [
-    "atmospheric",
-    "story-rich",
-    "narrative-choice",
-    "satisfying"
-  ],
-  "legacy-of-kain-soul-reaver": [
-    "atmospheric",
-    "story-rich"
-  ],
   "dishonored": [
     "atmospheric",
     "story-rich",
     "dark"
+  ],
+  "legacy-of-kain-soul-reaver": [
+    "atmospheric",
+    "story-rich"
   ],
   "n-nplusplus": [
     "difficult"
@@ -366,16 +366,10 @@
   "sea-of-stars-2": [
     "story-rich"
   ],
-  "halo-combat-evolved": [
-    "combat-focused"
-  ],
   "splinter-cell-pandora-tomorrow": [
     "atmospheric",
     "story-rich",
     "combat-focused"
-  ],
-  "dota-2": [
-    "difficult"
   ],
   "shadows-die-twice": [
     "atmospheric",
@@ -384,6 +378,12 @@
     "difficult",
     "punishing"
   ],
+  "halo-combat-evolved": [
+    "combat-focused"
+  ],
+  "dota-2": [
+    "difficult"
+  ],
   "spelunky-2": [
     "funny",
     "cute",
@@ -391,16 +391,20 @@
     "narrative-choice",
     "punishing"
   ],
-  "diablo-iv": [
-    "story-rich",
-    "exploration-driven",
-    "satisfying"
-  ],
   "brothers-a-tale-of-two-sons-2": [
     "atmospheric",
     "story-rich",
     "short-session",
     "linear"
+  ],
+  "diablo-iv": [
+    "story-rich",
+    "exploration-driven",
+    "satisfying"
+  ],
+  "bayonetta": [
+    "atmospheric",
+    "satisfying"
   ],
   "final-fantasy-viii": [
     "atmospheric",
@@ -409,12 +413,10 @@
   "mass-effect-3": [
     "combat-focused"
   ],
-  "bayonetta": [
+  "deus-ex-game-of-the-year-edition": [
     "atmospheric",
-    "satisfying"
-  ],
-  "black-white": [
-    "story-rich"
+    "story-rich",
+    "immersive"
   ],
   "the-stanley-parable-ultra-deluxe": [
     "atmospheric",
@@ -424,10 +426,8 @@
     "narrative-choice",
     "emotional"
   ],
-  "deus-ex-game-of-the-year-edition": [
-    "atmospheric",
-    "story-rich",
-    "immersive"
+  "black-white": [
+    "story-rich"
   ],
   "forza-horizon-4": [
     "atmospheric",
@@ -438,8 +438,8 @@
     "difficult",
     "punishing"
   ],
-  "empire-total-war": [
-    "atmospheric"
+  "sid-meiers-civilization-iii-complete": [
+    "exploration-driven"
   ],
   "world-of-goo": [
     "atmospheric",
@@ -451,12 +451,8 @@
     "surreal",
     "puzzle-heavy"
   ],
-  "half-life-2-episode-two": [
-    "atmospheric",
-    "story-rich"
-  ],
-  "sid-meiers-civilization-iii-complete": [
-    "exploration-driven"
+  "empire-total-war": [
+    "atmospheric"
   ],
   "portal": [
     "atmospheric",
@@ -464,23 +460,27 @@
     "funny",
     "short-session"
   ],
-  "monster-hunter-world-iceborne": [
-    "satisfying"
-  ],
-  "sonic-adventure-2": [
-    "story-rich",
-    "cozy"
+  "half-life-2-episode-two": [
+    "atmospheric",
+    "story-rich"
   ],
   "nex-machina": [
     "difficult"
   ],
-  "chained-echoes": [
-    "exploration-driven"
+  "monster-hunter-world-iceborne": [
+    "satisfying"
   ],
   "prince-of-persia-the-sands-of-time": [
     "atmospheric",
     "story-rich",
     "satisfying"
+  ],
+  "chained-echoes": [
+    "exploration-driven"
+  ],
+  "sonic-adventure-2": [
+    "story-rich",
+    "cozy"
   ],
   "mass-effect": [
     "atmospheric",
@@ -496,24 +496,36 @@
     "story-rich",
     "exploration-driven"
   ],
+  "morrowind": [
+    "atmospheric",
+    "story-rich",
+    "exploration-driven"
+  ],
   "silent-hill-2": [
     "atmospheric",
     "story-rich",
     "exploration-driven",
     "dark"
   ],
-  "morrowind": [
-    "atmospheric",
-    "story-rich",
-    "exploration-driven"
-  ],
   "sacrifice": [
     "surreal"
+  ],
+  "the-curse-of-monkey-island": [
+    "funny"
+  ],
+  "flower": [
+    "exploration-driven"
   ],
   "star-wars-jedi-knight-ii-jedi-outcast": [
     "atmospheric",
     "story-rich",
     "combat-focused"
+  ],
+  "stardew-valley": [
+    "atmospheric",
+    "cute",
+    "cozy",
+    "relaxing"
   ],
   "monument-valley": [
     "exploration-driven"
@@ -523,40 +535,27 @@
     "story-rich",
     "difficult"
   ],
-  "stardew-valley": [
-    "atmospheric",
-    "cute",
-    "cozy",
-    "relaxing"
-  ],
-  "the-curse-of-monkey-island": [
-    "funny"
-  ],
-  "flower": [
-    "exploration-driven"
-  ],
   "rise-of-nations-extended-edition": [
     "atmospheric"
-  ],
-  "persona-4-golden": [
-    "story-rich",
-    "emotional"
   ],
   "chicory-a-colorful-tale": [
     "story-rich",
     "cute",
     "cozy"
   ],
+  "xcom-enemy-unknown": [
+    "atmospheric",
+    "difficult",
+    "punishing"
+  ],
+  "left-4-dead": [
+    "atmospheric"
+  ],
   "rayman-legends": [
     "atmospheric",
     "funny",
     "difficult",
     "cozy"
-  ],
-  "horizon-zero-dawn": [
-    "atmospheric",
-    "story-rich",
-    "exploration-driven"
   ],
   "monster-hunter-world-2": [
     "atmospheric",
@@ -565,8 +564,9 @@
     "satisfying",
     "punishing"
   ],
-  "left-4-dead": [
-    "atmospheric"
+  "persona-4-golden": [
+    "story-rich",
+    "emotional"
   ],
   "dark-souls-iii": [
     "atmospheric",
@@ -574,10 +574,10 @@
     "exploration-driven",
     "difficult"
   ],
-  "xcom-enemy-unknown": [
+  "horizon-zero-dawn": [
     "atmospheric",
-    "difficult",
-    "punishing"
+    "story-rich",
+    "exploration-driven"
   ],
   "what-remains-of-edith-finch": [
     "atmospheric",
@@ -597,24 +597,20 @@
     "short-session",
     "surreal"
   ],
-  "the-room-two": [
-    "atmospheric",
-    "short-session"
-  ],
   "steamworld-dig-2": [
     "puzzle-heavy"
   ],
-  "deathloop-2": [
-    "story-rich",
-    "immersive"
+  "devil-may-cry-5": [
+    "atmospheric",
+    "satisfying"
   ],
   "eve-online": [
     "atmospheric",
     "difficult"
   ],
-  "far-cry-3": [
+  "the-room-two": [
     "atmospheric",
-    "story-rich"
+    "short-session"
   ],
   "hollow-knight": [
     "atmospheric",
@@ -624,9 +620,13 @@
     "cute",
     "cozy"
   ],
-  "devil-may-cry-5": [
+  "deathloop-2": [
+    "story-rich",
+    "immersive"
+  ],
+  "far-cry-3": [
     "atmospheric",
-    "satisfying"
+    "story-rich"
   ],
   "medieval-total-war-collection": [
     "atmospheric"
@@ -639,14 +639,10 @@
     "cute",
     "cozy"
   ],
-  "counter-strike-source": [
-    "atmospheric",
-    "difficult"
-  ],
-  "it-takes-two-2": [
-    "story-rich",
+  "guacamelee-gold-edition": [
+    "funny",
     "exploration-driven",
-    "emotional"
+    "difficult"
   ],
   "assassins-creed-brotherhood-2": [
     "atmospheric",
@@ -658,10 +654,14 @@
     "cute",
     "exploration-driven"
   ],
-  "guacamelee-gold-edition": [
-    "funny",
-    "exploration-driven",
+  "counter-strike-source": [
+    "atmospheric",
     "difficult"
+  ],
+  "it-takes-two-2": [
+    "story-rich",
+    "exploration-driven",
+    "emotional"
   ],
   "owlboy": [
     "atmospheric",
@@ -670,12 +670,15 @@
     "cute",
     "cozy"
   ],
-  "f1-2020": [
-    "difficult"
-  ],
   "her-story": [
     "story-rich",
     "short-session"
+  ],
+  "bioshock-2": [
+    "atmospheric",
+    "story-rich",
+    "dark",
+    "linear"
   ],
   "ori-and-the-blind-forest": [
     "atmospheric",
@@ -685,30 +688,27 @@
     "cozy",
     "cute"
   ],
-  "the-witcher-2-assassins-of-kings-enhanced-edition": [
-    "atmospheric",
-    "story-rich",
-    "difficult",
-    "dark",
-    "narrative-choice"
+  "tony-hawks-pro-skater-12": [
+    "punishing"
   ],
   "metro-redux": [
     "atmospheric",
     "story-rich",
     "dark"
   ],
-  "bioshock-2": [
-    "atmospheric",
-    "story-rich",
-    "dark",
-    "linear"
+  "f1-2020": [
+    "difficult"
   ],
   "torchlight-ii": [
     "atmospheric",
     "satisfying"
   ],
-  "tony-hawks-pro-skater-12": [
-    "punishing"
+  "the-witcher-2-assassins-of-kings-enhanced-edition": [
+    "atmospheric",
+    "story-rich",
+    "difficult",
+    "dark",
+    "narrative-choice"
   ],
   "grindstone-2": [
     "dark",
@@ -721,6 +721,26 @@
     "story-rich",
     "funny"
   ],
+  "ori-and-the-blind-forest-definitive-edition": [
+    "atmospheric",
+    "story-rich",
+    "difficult",
+    "cozy",
+    "cute"
+  ],
+  "dragon-age-origins-ultimate-edition": [
+    "story-rich",
+    "narrative-choice"
+  ],
+  "the-witcher-2-assassins-of-kings": [
+    "combat-focused"
+  ],
+  "dead-cells": [
+    "atmospheric",
+    "difficult",
+    "satisfying",
+    "punishing"
+  ],
   "the-stanley-parable": [
     "atmospheric",
     "story-rich",
@@ -730,11 +750,13 @@
     "short-session",
     "surreal"
   ],
-  "the-witcher-2-assassins-of-kings": [
-    "combat-focused"
-  ],
   "battlefield-1": [
     "atmospheric"
+  ],
+  "final-fantasy-xvi": [
+    "atmospheric",
+    "story-rich",
+    "emotional"
   ],
   "mass-effect-legendary-edition": [
     "atmospheric",
@@ -742,32 +764,30 @@
     "narrative-choice",
     "combat-focused"
   ],
-  "dead-cells": [
-    "atmospheric",
-    "difficult",
-    "satisfying",
-    "punishing"
-  ],
-  "ori-and-the-blind-forest-definitive-edition": [
-    "atmospheric",
-    "story-rich",
-    "difficult",
-    "cozy",
-    "cute"
-  ],
-  "final-fantasy-xvi": [
-    "atmospheric",
-    "story-rich",
-    "emotional"
-  ],
-  "dragon-age-origins-ultimate-edition": [
-    "story-rich",
-    "narrative-choice"
-  ],
   "mafia-the-city-of-lost-heaven": [
     "story-rich"
   ],
   "super-hexagon": [
+    "difficult"
+  ],
+  "neon-white": [
+    "story-rich"
+  ],
+  "rogue-legacy-2": [
+    "difficult"
+  ],
+  "there-is-no-game-wd": [
+    "story-rich",
+    "funny"
+  ],
+  "xcom-2": [
+    "atmospheric",
+    "difficult",
+    "punishing"
+  ],
+  "kerbal-space-program": [
+    "funny",
+    "exploration-driven",
     "difficult"
   ],
   "pirates-3": [
@@ -776,25 +796,16 @@
     "difficult",
     "narrative-choice"
   ],
-  "there-is-no-game-wd": [
-    "story-rich",
-    "funny"
-  ],
-  "starfield": [
+  "star-wars-knights-of-the-old-republic-2": [
     "atmospheric",
     "story-rich",
-    "exploration-driven"
-  ],
-  "kerbal-space-program": [
-    "funny",
     "exploration-driven",
-    "difficult"
+    "narrative-choice"
   ],
-  "neon-white": [
-    "story-rich"
-  ],
-  "rogue-legacy-2": [
-    "difficult"
+  "fear": [
+    "atmospheric",
+    "story-rich",
+    "dark"
   ],
   "return-to-castle-wolfenstein": [
     "atmospheric"
@@ -808,24 +819,21 @@
     "linear",
     "surreal"
   ],
-  "fear": [
+  "starfield": [
     "atmospheric",
     "story-rich",
-    "dark"
+    "exploration-driven"
   ],
-  "star-wars-knights-of-the-old-republic-2": [
-    "atmospheric",
-    "story-rich",
-    "exploration-driven",
-    "narrative-choice"
-  ],
-  "xcom-2": [
-    "atmospheric",
-    "difficult",
-    "punishing"
-  ],
-  "towerfall": [
+  "cuphead": [
+    "funny",
     "difficult"
+  ],
+  "monster-hunter-rise": [
+    "atmospheric",
+    "story-rich"
+  ],
+  "orcs-must-die-unchained": [
+    "funny"
   ],
   "thief-ii-the-metal-age": [
     "atmospheric",
@@ -833,41 +841,25 @@
     "dark",
     "immersive"
   ],
-  "monster-hunter-rise": [
-    "atmospheric",
-    "story-rich"
-  ],
-  "divinity-original-sin": [
-    "atmospheric",
-    "story-rich"
-  ],
-  "cuphead": [
-    "funny",
+  "towerfall": [
     "difficult"
-  ],
-  "orcs-must-die-unchained": [
-    "funny"
   ],
   "doom-3": [
     "atmospheric",
     "dark"
   ],
-  "wasteland-2-directors-cut": [
+  "divinity-original-sin": [
     "atmospheric",
-    "exploration-driven"
-  ],
-  "super-meat-boy": [
-    "funny",
-    "difficult"
-  ],
-  "marvels-spider-man": [
-    "atmospheric",
-    "exploration-driven"
+    "story-rich"
   ],
   "shadowrun-dragonfall-dc": [
     "atmospheric",
     "story-rich",
     "combat-focused"
+  ],
+  "super-meat-boy": [
+    "funny",
+    "difficult"
   ],
   "max-payne-3": [
     "atmospheric",
@@ -875,8 +867,21 @@
     "dark",
     "linear"
   ],
+  "wasteland-2-directors-cut": [
+    "atmospheric",
+    "exploration-driven"
+  ],
+  "marvels-spider-man": [
+    "atmospheric",
+    "exploration-driven"
+  ],
   "rimworld": [
     "atmospheric"
+  ],
+  "plants-vs-zombies-goty-edition": [
+    "funny",
+    "cozy",
+    "cute"
   ],
   "year-walk": [
     "atmospheric",
@@ -885,10 +890,8 @@
     "short-session",
     "surreal"
   ],
-  "plants-vs-zombies-goty-edition": [
-    "funny",
-    "cozy",
-    "cute"
+  "hitman-2-silent-assassin": [
+    "difficult"
   ],
   "call-of-duty-united-offensive": [
     "atmospheric"
@@ -896,39 +899,13 @@
   "dying-light-the-following-enhanced-edition": [
     "atmospheric"
   ],
-  "hitman-2-silent-assassin": [
-    "difficult"
-  ],
-  "the-swapper": [
-    "atmospheric",
-    "story-rich",
-    "exploration-driven",
-    "difficult",
-    "puzzle-heavy"
-  ],
   "oddworld-new-n-tasty": [
-    "atmospheric",
-    "funny",
-    "difficult"
-  ],
-  "serious-sam-the-first-encounter": [
     "atmospheric",
     "funny",
     "difficult"
   ],
   "sunless-skies": [
     "story-rich"
-  ],
-  "final-fantasy-xii-the-zodiac-age": [
-    "story-rich"
-  ],
-  "warhammer-40000-dawn-of-war-dark-crusade": [
-    "atmospheric"
-  ],
-  "titanfall-2": [
-    "atmospheric",
-    "exploration-driven",
-    "combat-focused"
   ],
   "the-witness": [
     "atmospheric",
@@ -947,14 +924,37 @@
     "cozy",
     "surreal"
   ],
-  "battlefield-bad-company-2": [
-    "atmospheric"
+  "final-fantasy-xii-the-zodiac-age": [
+    "story-rich"
   ],
   "inside": [
     "atmospheric",
     "story-rich",
     "dark",
     "short-session"
+  ],
+  "titanfall-2": [
+    "atmospheric",
+    "exploration-driven",
+    "combat-focused"
+  ],
+  "the-swapper": [
+    "atmospheric",
+    "story-rich",
+    "exploration-driven",
+    "difficult",
+    "puzzle-heavy"
+  ],
+  "battlefield-bad-company-2": [
+    "atmospheric"
+  ],
+  "serious-sam-the-first-encounter": [
+    "atmospheric",
+    "funny",
+    "difficult"
+  ],
+  "warhammer-40000-dawn-of-war-dark-crusade": [
+    "atmospheric"
   ],
   "final-fantasy-iv": [
     "story-rich",
@@ -963,78 +963,43 @@
     "combat-focused",
     "emotional"
   ],
+  "crypt-of-the-necrodancer": [
+    "difficult"
+  ],
+  "monkey-island-2-se": [
+    "funny"
+  ],
   "steinsgate": [
     "atmospheric",
     "story-rich",
     "narrative-choice"
   ],
-  "crypt-of-the-necrodancer": [
+  "commandos-2-men-of-courage": [
     "difficult"
+  ],
+  "dead-space-2": [
+    "atmospheric",
+    "story-rich"
+  ],
+  "burnout-paradise-the-ultimate-box": [
+    "funny",
+    "exploration-driven"
   ],
   "final-fantasy-vii-remake": [
     "atmospheric",
     "story-rich",
     "exploration-driven"
   ],
-  "monkey-island-2-se": [
-    "funny"
-  ],
   "half-life-2-episode-one": [
     "atmospheric",
     "story-rich",
     "short-session"
-  ],
-  "burnout-paradise-the-ultimate-box": [
-    "funny",
-    "exploration-driven"
-  ],
-  "dead-space-2": [
-    "atmospheric",
-    "story-rich"
-  ],
-  "commandos-2-men-of-courage": [
-    "difficult"
-  ],
-  "total-annihilation": [
-    "atmospheric"
   ],
   "battlefield-bad-company-2-vietnam-2": [
     "atmospheric"
   ],
   "tribes-ascend": [
     "difficult"
-  ],
-  "overcooked-all-you-can-eat": [
-    "funny",
-    "cozy",
-    "cute"
-  ],
-  "bionic-commando-rearmed": [
-    "difficult"
-  ],
-  "florence": [
-    "story-rich",
-    "cozy",
-    "cute",
-    "relaxing"
-  ],
-  "blazblue-calamity-trigger-2": [
-    "story-rich",
-    "cute",
-    "cozy"
-  ],
-  "wolfenstein-2-the-new-colossus": [
-    "atmospheric",
-    "story-rich"
-  ],
-  "inscryption": [
-    "story-rich",
-    "dark",
-    "surreal"
-  ],
-  "assassins-creed-2-deluxe-edition": [
-    "atmospheric",
-    "story-rich"
   ],
   "dragon-age-inquisition": [
     "atmospheric",
@@ -1043,8 +1008,30 @@
     "combat-focused",
     "exploration-driven"
   ],
+  "overcooked-all-you-can-eat": [
+    "funny",
+    "cozy",
+    "cute"
+  ],
+  "assassins-creed-2-deluxe-edition": [
+    "atmospheric",
+    "story-rich"
+  ],
+  "bionic-commando-rearmed": [
+    "difficult"
+  ],
   "the-sims-3": [
     "funny",
+    "cozy"
+  ],
+  "inscryption": [
+    "story-rich",
+    "dark",
+    "surreal"
+  ],
+  "dirt-rally": [
+    "atmospheric",
+    "difficult",
     "cozy"
   ],
   "rayman-origins": [
@@ -1052,10 +1039,23 @@
     "difficult",
     "cozy"
   ],
-  "dirt-rally": [
-    "atmospheric",
-    "difficult",
+  "blazblue-calamity-trigger-2": [
+    "story-rich",
+    "cute",
     "cozy"
+  ],
+  "florence": [
+    "story-rich",
+    "cozy",
+    "cute",
+    "relaxing"
+  ],
+  "wolfenstein-2-the-new-colossus": [
+    "atmospheric",
+    "story-rich"
+  ],
+  "total-annihilation": [
+    "atmospheric"
   ],
   "bug-princess": [
     "difficult"
@@ -1064,29 +1064,29 @@
     "cute",
     "cozy"
   ],
-  "nba-2k16": [
-    "atmospheric"
+  "paradigm": [
+    "funny",
+    "surreal"
   ],
   "the-secret-of-monkey-island-special-edition": [
     "story-rich",
     "funny"
   ],
-  "paradigm": [
-    "funny",
-    "surreal"
+  "guacamelee-super-turbo-championship-edition": [
+    "funny"
   ],
-  "rise-of-the-tomb-raider": [
-    "atmospheric",
-    "story-rich",
-    "exploration-driven"
+  "nba-2k16": [
+    "atmospheric"
   ],
   "nierautomata": [
     "atmospheric",
     "story-rich",
     "satisfying"
   ],
-  "guacamelee-super-turbo-championship-edition": [
-    "funny"
+  "rise-of-the-tomb-raider": [
+    "atmospheric",
+    "story-rich",
+    "exploration-driven"
   ],
   "the-room-old-sins": [
     "atmospheric",
@@ -1100,18 +1100,40 @@
     "story-rich",
     "exploration-driven"
   ],
+  "mega-man-x-legacy-collection": [
+    "difficult"
+  ],
+  "the-witcher-enhanced-edition-directors-cut": [
+    "atmospheric",
+    "story-rich",
+    "narrative-choice"
+  ],
+  "marvels-spider-man-miles-morales": [
+    "story-rich",
+    "exploration-driven",
+    "combat-focused"
+  ],
   "zero-escape-the-nonary-games": [
     "atmospheric",
     "story-rich",
     "narrative-choice"
   ],
-  "mega-man-x-legacy-collection": [
-    "difficult"
+  "teenage-mutant-ninja-turtles-shredders-revenge": [
+    "atmospheric",
+    "cozy"
   ],
   "modern-warfare-2": [
     "atmospheric",
     "story-rich",
     "linear"
+  ],
+  "call-of-duty-2": [
+    "atmospheric",
+    "story-rich"
+  ],
+  "black-mesa": [
+    "atmospheric",
+    "story-rich"
   ],
   "dishonored-2": [
     "atmospheric",
@@ -1119,31 +1141,9 @@
     "exploration-driven",
     "immersive"
   ],
-  "the-witcher-enhanced-edition-directors-cut": [
-    "atmospheric",
-    "story-rich",
-    "narrative-choice"
-  ],
-  "call-of-duty-2": [
-    "atmospheric",
-    "story-rich"
-  ],
   "horizon-zero-dawn-2": [
     "atmospheric",
     "story-rich"
-  ],
-  "teenage-mutant-ninja-turtles-shredders-revenge": [
-    "atmospheric",
-    "cozy"
-  ],
-  "black-mesa": [
-    "atmospheric",
-    "story-rich"
-  ],
-  "marvels-spider-man-miles-morales": [
-    "story-rich",
-    "exploration-driven",
-    "combat-focused"
   ],
   "astebreed": [
     "surreal"
@@ -1156,9 +1156,6 @@
     "difficult",
     "dark",
     "punishing"
-  ],
-  "total-war-warhammer-ii": [
-    "atmospheric"
   ],
   "nioh-2-the-complete-edition": [
     "atmospheric",
@@ -1173,19 +1170,33 @@
     "exploration-driven",
     "difficult"
   ],
-  "skate": [
-    "funny",
-    "exploration-driven",
-    "immersive"
-  ],
   "bastion": [
     "atmospheric",
     "story-rich",
     "satisfying",
     "short-session"
   ],
+  "skate": [
+    "funny",
+    "exploration-driven",
+    "immersive"
+  ],
+  "total-war-warhammer-ii": [
+    "atmospheric"
+  ],
   "doom-eternal": [
     "atmospheric"
+  ],
+  "day-of-the-tentacle-remastered": [
+    "funny"
+  ],
+  "baba-is-you": [
+    "puzzle-heavy"
+  ],
+  "dead-space": [
+    "atmospheric",
+    "story-rich",
+    "dark"
   ],
   "pony-island": [
     "atmospheric",
@@ -1196,10 +1207,7 @@
     "cozy",
     "short-session"
   ],
-  "day-of-the-tentacle-remastered": [
-    "funny"
-  ],
-  "total-war-warhammer": [
+  "homeworld-remastered-collection": [
     "atmospheric",
     "story-rich"
   ],
@@ -1207,6 +1215,9 @@
     "atmospheric",
     "difficult",
     "dark"
+  ],
+  "battlefield-3": [
+    "atmospheric"
   ],
   "gone-home": [
     "atmospheric",
@@ -1216,46 +1227,35 @@
     "relaxing",
     "cozy"
   ],
+  "total-war-warhammer": [
+    "atmospheric",
+    "story-rich"
+  ],
+  "rocket-league": [
+    "funny"
+  ],
   "path-of-exile": [
     "satisfying"
+  ],
+  "saints-row-iv": [
+    "funny"
   ],
   "fallout-2-a-post-nuclear-role-playing-game": [
     "atmospheric",
     "story-rich",
     "exploration-driven"
   ],
-  "baba-is-you": [
-    "puzzle-heavy"
-  ],
   "need-for-speed-hot-pursuit-2": [
     "atmospheric",
     "funny"
-  ],
-  "returnal": [
-    "difficult",
-    "punishing"
-  ],
-  "dead-space": [
-    "atmospheric",
-    "story-rich",
-    "dark"
   ],
   "tomb-raider": [
     "atmospheric",
     "exploration-driven"
   ],
-  "rocket-league": [
-    "funny"
-  ],
-  "saints-row-iv": [
-    "funny"
-  ],
-  "homeworld-remastered-collection": [
-    "atmospheric",
-    "story-rich"
-  ],
-  "battlefield-3": [
-    "atmospheric"
+  "returnal": [
+    "difficult",
+    "punishing"
   ],
   "system-shock-enhanced-version": [
     "atmospheric",
@@ -1271,16 +1271,26 @@
     "funny",
     "difficult"
   ],
+  "guacamelee-2": [
+    "funny"
+  ],
+  "yakuza-0": [
+    "atmospheric",
+    "story-rich",
+    "funny"
+  ],
   "yakuza-kiwami-2": [
     "atmospheric"
   ],
-  "assassins-creed-iv-black-flag": [
+  "prince-of-persia-the-two-thrones": [
     "atmospheric",
     "story-rich",
-    "exploration-driven"
+    "satisfying"
   ],
-  "guacamelee-2": [
-    "funny"
+  "shadow-of-mordor": [
+    "atmospheric",
+    "story-rich",
+    "satisfying"
   ],
   "yakuza-7": [
     "story-rich",
@@ -1292,20 +1302,10 @@
     "story-rich",
     "exploration-driven"
   ],
-  "prince-of-persia-the-two-thrones": [
+  "assassins-creed-iv-black-flag": [
     "atmospheric",
     "story-rich",
-    "satisfying"
-  ],
-  "yakuza-0": [
-    "atmospheric",
-    "story-rich",
-    "funny"
-  ],
-  "shadow-of-mordor": [
-    "atmospheric",
-    "story-rich",
-    "satisfying"
+    "exploration-driven"
   ],
   "mega-man-legacy-collection-2": [
     "difficult"
@@ -1327,14 +1327,6 @@
   "bittrip-presents-runner2-future-legend-of-rhythm-a": [
     "difficult"
   ],
-  "wizardry-8": [
-    "atmospheric",
-    "exploration-driven"
-  ],
-  "dragon-quest-builders-2": [
-    "cute",
-    "cozy"
-  ],
   "dark-souls-prepare-to-die-edition": [
     "atmospheric",
     "story-rich",
@@ -1347,22 +1339,24 @@
     "difficult",
     "punishing"
   ],
-  "tales-from-the-borderlands": [
-    "atmospheric",
-    "story-rich",
-    "funny",
-    "narrative-choice"
-  ],
-  "hotline-miami": [
-    "atmospheric",
-    "difficult",
-    "surreal"
-  ],
   "the-legend-of-heroes-trails-in-the-sky": [
     "story-rich"
   ],
   "titanfall": [
     "combat-focused"
+  ],
+  "dragon-quest-builders-2": [
+    "cute",
+    "cozy"
+  ],
+  "kotor-ii": [
+    "atmospheric",
+    "story-rich",
+    "narrative-choice"
+  ],
+  "wizardry-8": [
+    "atmospheric",
+    "exploration-driven"
   ],
   "amnesia-the-dark-descent": [
     "atmospheric",
@@ -1370,38 +1364,24 @@
     "exploration-driven",
     "dark"
   ],
-  "kotor-ii": [
+  "hotline-miami": [
+    "atmospheric",
+    "difficult",
+    "surreal"
+  ],
+  "tales-from-the-borderlands": [
     "atmospheric",
     "story-rich",
+    "funny",
     "narrative-choice"
   ],
   "the-last-door-season-2-collectors-edition-2": [
     "atmospheric",
     "story-rich"
   ],
-  "star-wars-the-old-republic": [
-    "atmospheric",
-    "story-rich",
-    "narrative-choice"
-  ],
-  "far-cry-2-fortunes-edition": [
-    "atmospheric",
-    "story-rich",
-    "exploration-driven",
-    "immersive"
-  ],
-  "frostpunk": [
-    "atmospheric",
-    "difficult",
-    "dark",
-    "narrative-choice"
-  ],
   "shadow-tactics": [
     "atmospheric",
     "difficult"
-  ],
-  "call-of-duty-modern-warfare-3": [
-    "linear"
   ],
   "guilty-gear-2020": [
     "story-rich",
@@ -1413,8 +1393,11 @@
     "difficult",
     "dark"
   ],
-  "sonic-mania": [
-    "cozy"
+  "frostpunk": [
+    "atmospheric",
+    "difficult",
+    "dark",
+    "narrative-choice"
   ],
   "the-talos-principle": [
     "atmospheric",
@@ -1424,6 +1407,23 @@
   ],
   "warhammer-40k-dawn-of-war-ii": [
     "atmospheric"
+  ],
+  "star-wars-the-old-republic": [
+    "atmospheric",
+    "story-rich",
+    "narrative-choice"
+  ],
+  "sonic-mania": [
+    "cozy"
+  ],
+  "call-of-duty-modern-warfare-3": [
+    "linear"
+  ],
+  "far-cry-2-fortunes-edition": [
+    "atmospheric",
+    "story-rich",
+    "exploration-driven",
+    "immersive"
   ],
   "turbo-dismount": [
     "funny",
@@ -1444,30 +1444,11 @@
     "dark",
     "immersive"
   ],
-  "assassins-creed-odyssey": [
-    "atmospheric",
-    "story-rich"
-  ],
-  "planescape-torment-enhanced-edition": [
-    "atmospheric",
-    "story-rich",
-    "narrative-choice"
-  ],
   "monument-valley-2": [
     "puzzle-heavy"
   ],
-  "thumper": [
-    "atmospheric",
-    "difficult",
-    "dark"
-  ],
   "valkyria-chronicles": [
     "story-rich"
-  ],
-  "sayonara-wild-hearts": [
-    "atmospheric",
-    "story-rich",
-    "short-session"
   ],
   "final-fantasy-xx-2-hd-remaster": [
     "atmospheric",
@@ -1481,10 +1462,47 @@
     "atmospheric",
     "story-rich"
   ],
+  "thumper": [
+    "atmospheric",
+    "difficult",
+    "dark"
+  ],
+  "sayonara-wild-hearts": [
+    "atmospheric",
+    "story-rich",
+    "short-session"
+  ],
+  "planescape-torment-enhanced-edition": [
+    "atmospheric",
+    "story-rich",
+    "narrative-choice"
+  ],
+  "assassins-creed-odyssey": [
+    "atmospheric",
+    "story-rich"
+  ],
   "obsidian": [
     "atmospheric",
     "story-rich",
     "cozy"
+  ],
+  "frozen-synapse": [
+    "difficult"
+  ],
+  "blazblue-centralfiction": [
+    "story-rich",
+    "difficult",
+    "cute",
+    "cozy"
+  ],
+  "dmc": [
+    "atmospheric",
+    "story-rich",
+    "satisfying"
+  ],
+  "tales-of-arise": [
+    "story-rich",
+    "combat-focused"
   ],
   "a-space-for-the-unbound": [
     "atmospheric",
@@ -1495,10 +1513,8 @@
     "surreal",
     "emotional"
   ],
-  "frozen-synapse": [
-    "difficult"
-  ],
-  "blazblue-centralfiction": [
+  "machinarium": [
+    "atmospheric",
     "story-rich",
     "difficult",
     "cute",
@@ -1511,22 +1527,6 @@
   "total-war-warhammer-iii": [
     "atmospheric",
     "story-rich"
-  ],
-  "dmc": [
-    "atmospheric",
-    "story-rich",
-    "satisfying"
-  ],
-  "tales-of-arise": [
-    "story-rich",
-    "combat-focused"
-  ],
-  "machinarium": [
-    "atmospheric",
-    "story-rich",
-    "difficult",
-    "cute",
-    "cozy"
   ],
   "doom": [
     "atmospheric",
@@ -1550,34 +1550,13 @@
     "exploration-driven",
     "difficult"
   ],
+  "speedrunners": [
+    "funny"
+  ],
   "pyre": [
     "atmospheric",
     "story-rich",
     "narrative-choice"
-  ],
-  "speedrunners": [
-    "funny"
-  ],
-  "icey": [
-    "satisfying"
-  ],
-  "persona-3-portable": [
-    "story-rich",
-    "dark",
-    "emotional"
-  ],
-  "desperados-iii": [
-    "atmospheric",
-    "difficult"
-  ],
-  "salt-and-sanctuary": [
-    "atmospheric",
-    "story-rich",
-    "difficult",
-    "dark"
-  ],
-  "labyrinth-of-galleria-coven-of-dusk": [
-    "dark"
   ],
   "80-days": [
     "atmospheric",
@@ -1589,17 +1568,14 @@
     "relaxing",
     "cozy"
   ],
-  "unpacking-2": [
-    "atmospheric",
-    "cozy",
-    "cute",
-    "relaxing"
-  ],
   "onimusha-2-samurais-destiny": [
     "story-rich",
     "exploration-driven",
     "satisfying",
     "emotional"
+  ],
+  "labyrinth-of-galleria-coven-of-dusk": [
+    "dark"
   ],
   "yakuza-6": [
     "story-rich",
@@ -1607,6 +1583,30 @@
     "combat-focused"
   ],
   "spacechem": [
+    "difficult"
+  ],
+  "icey": [
+    "satisfying"
+  ],
+  "salt-and-sanctuary": [
+    "atmospheric",
+    "story-rich",
+    "difficult",
+    "dark"
+  ],
+  "unpacking-2": [
+    "atmospheric",
+    "cozy",
+    "cute",
+    "relaxing"
+  ],
+  "persona-3-portable": [
+    "story-rich",
+    "dark",
+    "emotional"
+  ],
+  "desperados-iii": [
+    "atmospheric",
     "difficult"
   ],
   "trine-2-complete-story": [
@@ -1619,18 +1619,6 @@
     "atmospheric",
     "story-rich",
     "exploration-driven"
-  ],
-  "bulb-boy": [
-    "atmospheric",
-    "dark",
-    "cute",
-    "cozy",
-    "surreal",
-    "puzzle-heavy"
-  ],
-  "moss": [
-    "cute",
-    "cozy"
   ],
   "far-lone-sails": [
     "atmospheric",
@@ -1649,26 +1637,38 @@
     "dark",
     "narrative-choice"
   ],
-  "darkest-dungeon": [
+  "bulb-boy": [
     "atmospheric",
-    "difficult",
     "dark",
-    "punishing"
+    "cute",
+    "cozy",
+    "surreal",
+    "puzzle-heavy"
   ],
-  "halo-infinite": [
-    "atmospheric",
+  "south-park-the-stick-of-truth": [
     "story-rich",
-    "combat-focused"
+    "funny",
+    "short-session"
   ],
   "grim-fandango-remastered": [
     "atmospheric",
     "story-rich",
     "funny"
   ],
-  "south-park-the-stick-of-truth": [
+  "darkest-dungeon": [
+    "atmospheric",
+    "difficult",
+    "dark",
+    "punishing"
+  ],
+  "moss": [
+    "cute",
+    "cozy"
+  ],
+  "halo-infinite": [
+    "atmospheric",
     "story-rich",
-    "funny",
-    "short-session"
+    "combat-focused"
   ],
   "aliens-go-home-run": [
     "funny",
