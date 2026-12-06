@@ -150,7 +150,7 @@ export async function getStaticPaths() {
             released: typeof game.released === 'string' ? game.released : null,
             genres: asStringArray(game.genres),
           }),
-          href: external ? steam : `/games-like/${game.slug}/`,
+          href: external ? steam : `/games-like/${game.slug}`,
           external,
           score: scoreOf(game),
           year: yearOf(game),

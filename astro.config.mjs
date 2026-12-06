@@ -34,6 +34,12 @@ export default defineConfig({
   // 换域名时只改这一处重新构建，sitemap / robots / canonical 会自动同步。
   site: 'https://playbyfeel.fun',
 
+  // 全站 URL 统一为「无尾部斜杠」：canonical / sitemap / Astro.url 都走同一口径，
+  // 避免 /tags/cozy 与 /tags/cozy/ 被 GSC 当成两个页面（替代页面 / 重定向警告）。
+  // 首页是唯一保留斜杠的地址（https://playbyfeel.fun/）。
+  trailingSlash: 'never',
+  build: { format: 'file', emptyOutDir: true },
+
   integrations: [
     sitemap({
       // robots.txt 是给爬虫看的元文件，不需要出现在站点地图里

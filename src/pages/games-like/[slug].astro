@@ -284,7 +284,10 @@ const seoTitle = `Games Like ${name} | Games by Feel`;
  * URL 统一用 Astro.site 拼绝对地址，和 canonical / sitemap 保持同一规范域名。
  */
 const siteBase = Astro.site ?? Astro.url;
-const pageURL = new URL(Astro.url.pathname, siteBase).href;
+// 与 sitemap / canonical 保持一致：file 构建下 Astro.url.pathname 带 .html，
+// 实体 @id 与 ItemList 的首项 URL 必须使用干净路径，不能出现 /xxx.html。
+const cleanPath = Astro.url.pathname.replace(/\/+$/, '').replace(/\.html$/, '') || '/';
+const pageURL = new URL(cleanPath, siteBase).href;
 const gameId = `${pageURL}#game`;
 const shareText = `Games like ${name} by feel, not genre.`;
 
@@ -309,7 +312,7 @@ const itemListSchema = {
       '@type': 'ListItem',
       position: index + 2,
       name: rec.name,
-      url: new URL(`/games-like/${rec.slug}/`, siteBase).href,
+      url: new URL(`/games-like/${rec.slug}`, siteBase).href,
     })),
   ],
 };

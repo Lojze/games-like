@@ -225,7 +225,7 @@ const featuredCross: FeaturedCross[] = homeFeaturedCross
     </div>
     <p class="hero__hint">
       {games.length} games · {FEEL_WHITELIST.length} feel tags · {pageSlugs.size} recommendation pages.
-      Or <a href={`/games-like/${fallbackSlug}/`}>jump straight to an example</a>.
+      Or <a href={`/games-like/${fallbackSlug}`}>jump straight to an example</a>.
     </p>
   </section>
 
@@ -249,7 +249,7 @@ const featuredCross: FeaturedCross[] = homeFeaturedCross
               screenshots={game.screenshots}
               feelTags={game.feels}
               steamUrl={game.steam_url}
-              href={`/games-like/${game.slug}/`}
+              href={`/games-like/${game.slug}`}
               compact
             />
           </li>
@@ -310,7 +310,7 @@ const featuredCross: FeaturedCross[] = homeFeaturedCross
         ? gameIndex.find((item) => item.name.toLowerCase() === query) ??
           gameIndex.find((item) => item.name.toLowerCase().includes(query))
         : undefined;
-      window.location.href = `/games-like/${hit ? hit.slug : fallbackSlug}/`;
+      window.location.href = `/games-like/${hit ? hit.slug : fallbackSlug}`;
     });
   }
 </script>

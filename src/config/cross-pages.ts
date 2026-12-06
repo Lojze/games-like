@@ -124,7 +124,7 @@ export function crossPagesForFeel(feelTag: string): CrossPageConfig[] {
 
 /** 交叉页的 URL（feel 在前、genre 在后） */
 export function crossHref(config: CrossPageConfig): string {
-  return `/feels/${config.feelWord}-${config.genre.toLowerCase()}/`;
+  return `/feels/${config.feelWord}-${config.genre.toLowerCase()}`;
 }
 
 /** 内链锚文本：自然搜索语序的 "Cozy Puzzle" / "Hard Puzzle" */

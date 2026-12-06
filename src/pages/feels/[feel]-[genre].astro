@@ -159,7 +159,7 @@ export async function getStaticPaths() {
             config.genre,
             game.slug,
           ),
-          href: external ? steam : `/games-like/${game.slug}/`,
+          href: external ? steam : `/games-like/${game.slug}`,
           external,
           reason: reasons[game.slug],
           sourceName: `${config.feelWord.replace(/\b\w/g, (c) => c.toUpperCase())} × ${config.genre}`,
