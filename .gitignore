@@ -14,3 +14,6 @@ dist/
 # 报告 data/reddit-analysis.md 与分析脚本 scripts/analyze-reddit.ts 仍会提交。
 # 本地可用 `node scripts/analyze-reddit.ts --skip-fetch` 复用它重跑分析。
 data/reddit_raw.json
+
+# 本地项目备份压缩包，不入库
+games-like.rar

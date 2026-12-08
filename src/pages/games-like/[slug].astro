@@ -372,11 +372,45 @@ const videoGameSchema = {
     : {}),
 };
 
+/**
+ * FAQ（GEO）：严格取 matches.json 的原始第一位，不跟随展示层的年份二次排序。
+ * 可见答案文本与 FAQPage JSON-LD 的 acceptedAnswer.text 由同一组前后缀拼出，
+ * 保证「页面写的」和「结构化数据声明的」逐字一致。
+ */
+const faqTarget = recommendations[0] ?? null;
+const faqSharedTag = faqTarget?.sharedTags.find((tag) => tag.length > 0) ?? '';
+const faqQuestion = `What game is similar to ${name} but has a different feel?`;
+const faqAnswerPrefix = faqTarget
+  ? `If you love ${name} but want something slightly different, you should try `
+  : '';
+const faqAnswerSuffix = faqTarget
+  ? faqSharedTag
+    ? `. It shares the ${prettyTag(faqSharedTag)} vibe, but offers a unique twist.`
+    : '. It is a close feel match, but offers a unique twist.'
+  : '';
+const faqAnswerText = faqTarget
+  ? `${faqAnswerPrefix}${faqTarget.name}${faqAnswerSuffix}`
+  : `Games like ${name} are ranked on this page by shared feel tags; start with the closest match at the top of the list.`;
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': `${pageURL}#faq`,
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: faqQuestion,
+      acceptedAnswer: { '@type': 'Answer', text: faqAnswerText },
+    },
+  ],
+};
+
 // 游戏名 / 文案若含 "</script>" 会提前闭合脚本标签，转义掉所有 < 再注入
 const serializeLd = (schema: unknown): string =>
   JSON.stringify(schema).replace(/</g, '\\u003c');
 const itemListJson = serializeLd(itemListSchema);
 const videoGameJson = serializeLd(videoGameSchema);
+const faqJson = serializeLd(faqSchema);
 ---
 
 <SiteLayout
@@ -387,9 +421,10 @@ const videoGameJson = serializeLd(videoGameSchema);
   narrow
 >
   <Fragment slot="head">
-    {/* 两份独立 JSON-LD：清单语义 + 当前游戏实体语义，通过 @id 互相引用 */}
+    {/* 三份独立 JSON-LD：清单语义 + 当前游戏实体语义 + FAQ 问答语义 */}
     <script is:inline type="application/ld+json" set:html={itemListJson} />
     <script is:inline type="application/ld+json" set:html={videoGameJson} />
+    <script is:inline type="application/ld+json" set:html={faqJson} />
   </Fragment>
 
   <a class="back-link" href="/">← Back to home</a>
@@ -470,6 +505,12 @@ const videoGameJson = serializeLd(videoGameSchema);
     <div class="seo-copy__inner">
       <h2 class="seo-copy__title">About these recommendations</h2>
       <p>
+        Looking for games like {name}, or something similar to {name} with a different feel?
+        You are in the right place: every pick here was chosen for how it plays rather than
+        which genre box it ticks, so this page answers both games like {name} and similar to{' '}
+        {name} searches without relying on a genre label.
+      </p>
+      <p>
         These games were selected by matching feel-based tags, not just genres. We look at
         atmosphere, narrative depth, difficulty and pacing, then weight each shared signal by
         how distinctive it is — so a rare trait counts for more than a common one. The result
@@ -477,10 +518,26 @@ const videoGameJson = serializeLd(videoGameSchema);
         listed newest first so the freshest picks are easy to spot, with the closest matches
         taking priority whenever two games share a release year.
       </p>
+    </div>
+  </section>
 
+  <section id="faq" class="seo-copy faq-block" aria-label="Frequently asked questions">
+    <div class="seo-copy__inner">
       <h2 class="seo-copy__title">FAQ: What to play after {name}?</h2>
+      <h3 class="faq-block__question">{faqQuestion}</h3>
       <p>
-        In short: if {name} left you wanting more of the same feeling, start with the
+        {
+          faqTarget ? (
+            <>
+              {faqAnswerPrefix}<a href={`/games-like/${faqTarget.slug}`}>{faqTarget.name}</a>{faqAnswerSuffix}
+            </>
+          ) : (
+            faqAnswerText
+          )
+        }
+      </p>
+      <p>
+        In short: if {name} left you wanting more of the same feeling, start with the{' '}
         {sortedRecommendations.length} feel-matched games listed above. They are ordered
         newest first, with the closest tag overlap taking priority within each release year.
         Every pick carries its own "Why it feels similar" note, feel tags, in-game screenshots

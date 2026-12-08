@@ -1,0 +1,233 @@
+{
+  "meta": {
+    "source": "data/reddit_raw.json (r/gamingsuggestions, Arctic Shift)",
+    "source_titles": 815,
+    "extraction": "标题行（text 首行）; 小写化/去标点/连字符与空格写法归一; 按意图模板统计命中标题数",
+    "generated_at": "2026-12-08T03:59:51Z",
+    "caveat": "Reddit 标题几乎不逐字重复长短语；频次统计的是意图模板/局部短语命中标题数，不是完整关键词的精确搜索量。slot 值来自真实标题，未虚构。"
+  },
+  "opportunities": [
+    {
+      "rank": 1,
+      "phrase": "games like {reference}",
+      "intent_type": "reference-template",
+      "pattern": "games like {reference}",
+      "title_docs": 68,
+      "share_pct": 8.34,
+      "possible_site_target": "/games-like/*",
+      "evidence_titles": [
+        "Looking for something like ARMA, but single player.",
+        "Looking for Tower Defense games like Crystal Defenders",
+        "God games like Black & White?"
+      ],
+      "note": "r/gamingsuggestions 的核心句式；主体是游戏专名槽位，需按站内已有 slug 逐个落地。"
+    },
+    {
+      "rank": 2,
+      "phrase": "games similar to {reference}",
+      "intent_type": "reference-template",
+      "pattern": "games similar to {reference}",
+      "title_docs": 16,
+      "share_pct": 1.96,
+      "possible_site_target": "/games-like/*",
+      "evidence_titles": [
+        "Looking for games similar to ffvii or any 3D tloz game...",
+        "Looking for a game similar to Knight Survivor that I can buy on the Nintendo Switch",
+        "Game similar to \"We Were Here\" or \"Big Walk\""
+      ],
+      "note": "与 games like 同义但措辞不同，适合做同义改写覆盖。"
+    },
+    {
+      "rank": 3,
+      "phrase": "open world games",
+      "intent_type": "descriptor+category",
+      "pattern": "{descriptor} games",
+      "title_docs": 11,
+      "share_pct": 1.35,
+      "possible_site_target": "/tags/exploration-driven",
+      "evidence_titles": [
+        "Looking for a open world RPG, but for the love of god, not a Bethesda game",
+        "Is there anyone else doing the Bethesda style building sandbox open world RPG?",
+        "Looking for open-world games that make you want to slow down"
+      ],
+      "note": "全语料最高频体验描述（open 出现 28 帖），但站内暂无 open-world 标签，映射需人工确认。"
+    },
+    {
+      "rank": 4,
+      "phrase": "games on nintendo switch / steam deck",
+      "intent_type": "platform",
+      "pattern": "games on {platform}",
+      "title_docs": 10,
+      "share_pct": 1.23,
+      "possible_site_target": null,
+      "evidence_titles": [
+        "Good story games on Switch 2 without difficult combat",
+        "I have never played a story focused game start to finish, reccomend me one (Platform: Steam deck)",
+        "Looking for a game similar to Knight Survivor that I can buy on the Nintendo Switch"
+      ],
+      "note": "平台限定是真实筛选条件；本静态站无平台字段，暂不建议为此建页。"
+    },
+    {
+      "rank": 5,
+      "phrase": "turn based games",
+      "intent_type": "descriptor+category",
+      "pattern": "{descriptor} games",
+      "title_docs": 5,
+      "share_pct": 0.61,
+      "possible_site_target": null,
+      "evidence_titles": [
+        "Turn based RPGs with a gritty and realistic tone/graphics.",
+        "Hard turn-based RPG with Permadeath that can be beaten on Iron Man without Meta Game knowledge",
+        "Looking for Isometric Turn Based games with good combat"
+      ],
+      "note": "高频玩法/节奏诉求，站内感受标签不直接覆盖。"
+    },
+    {
+      "rank": 6,
+      "phrase": "strategy games",
+      "intent_type": "category",
+      "pattern": "{genre} games",
+      "title_docs": 5,
+      "share_pct": 0.61,
+      "possible_site_target": "/feels/atmospheric-strategy",
+      "evidence_titles": [
+        "Mecha games that aren't strategy games",
+        "What’s your favorite singleplayer strategy game with lots of depth and replayability? (Available on steam)",
+        "An interactive turn based strategy game"
+      ],
+      "note": "可对接已有 feel×genre 策略交叉页。"
+    },
+    {
+      "rank": 7,
+      "phrase": "games like {reference} but with {modifier}",
+      "intent_type": "reference+modifier",
+      "pattern": "games like {reference} but {modifier}",
+      "title_docs": 4,
+      "share_pct": 0.49,
+      "possible_site_target": null,
+      "evidence_titles": [
+        "Games like budgies bug shop but longer",
+        "Something like severed steel but less acrobatic?",
+        "Games similar to Stardew Valley, but with a Farmville-type aspect"
+      ],
+      "note": "用户给出的 hades + more story 属于这一类；语料里真实存在的具体例子见 evidence。"
+    },
+    {
+      "rank": 8,
+      "phrase": "story driven games",
+      "intent_type": "descriptor+category",
+      "pattern": "{descriptor} games",
+      "title_docs": 4,
+      "share_pct": 0.49,
+      "possible_site_target": "/tags/story-rich",
+      "evidence_titles": [
+        "A story-driven RPG for PC like The Witcher 3",
+        "Give me suggestion for story rich games",
+        "Recommendations for Story-Heavy Games"
+      ],
+      "note": "story 是语料第一大体验载体（30 帖），已有 story-rich 标签页可直接承接。"
+    },
+    {
+      "rank": 9,
+      "phrase": "puzzle games",
+      "intent_type": "category",
+      "pattern": "{genre} games",
+      "title_docs": 4,
+      "share_pct": 0.49,
+      "possible_site_target": "/tags/puzzle-heavy",
+      "evidence_titles": [
+        "Looking for PC/Steam puzzle games like Murdoku",
+        "Need new games to play! Mobile or Switch2. RPG/ point and click/puzzle games/escape rooms etc…",
+        "Narrative puzzle games, with 3rd person POV and low levels of fighting"
+      ],
+      "note": "已有 puzzle-heavy 与 3 个 puzzle 交叉页，落地路径短。"
+    },
+    {
+      "rank": 10,
+      "phrase": "{reference}-like games",
+      "intent_type": "x-like",
+      "pattern": "{reference}-like games",
+      "title_docs": 4,
+      "share_pct": 0.49,
+      "possible_site_target": "/games-like/*",
+      "evidence_titles": [
+        "Suggestions for a Steam-deck compatible souls-like/action RPG game for my brother's Christmas present",
+        "Skyrim-like games on PS5?",
+        "Looking for genshin-like games with cool combat"
+      ],
+      "note": "skyrim-like / zelda-like / souls-like / genshin-like 四种写法已出现，是 games like 的紧凑变体。"
+    },
+    {
+      "rank": 11,
+      "phrase": "games like stardew valley",
+      "intent_type": "reference",
+      "pattern": "games like {reference}",
+      "title_docs": 3,
+      "share_pct": 0.37,
+      "possible_site_target": "/games-like/stardew-valley",
+      "evidence_titles": [
+        "Games similar to Stardew Valley, but with a Farmville-type aspect",
+        "Games like Stardew Valley/Fields of Mistria?"
+      ],
+      "note": "参照系明确且站内已有对应详情页，是最容易直接落地的对比型意图。"
+    },
+    {
+      "rank": 12,
+      "phrase": "cozy games",
+      "intent_type": "descriptor+category",
+      "pattern": "{descriptor} games",
+      "title_docs": 3,
+      "share_pct": 0.37,
+      "possible_site_target": "/tags/cozy",
+      "evidence_titles": [
+        "Any relaxing games to play after a long day of work?",
+        "Cozy Games with some action?",
+        "cozy/rpg mobile game recs?"
+      ],
+      "note": "cozy 出现 8 帖、relaxing 4 帖，站内已有 cozy 标签与 3 个 cozy 交叉页。"
+    },
+    {
+      "rank": 13,
+      "phrase": "survival horror games",
+      "intent_type": "genre",
+      "pattern": "{genre} games",
+      "title_docs": 3,
+      "share_pct": 0.37,
+      "possible_site_target": null,
+      "evidence_titles": [
+        "I made a 4-night co-op survival horror game in Roblox Studio called \"Sobreviva à Mansão\" (Survive the Mansion). Looking for players and feedback!",
+        "any good survival horror games?",
+        "Any underwater survival horror games on console?"
+      ],
+      "note": "子类型明确，但站内没有 survival/horror 维度标签，暂属观察项。"
+    },
+    {
+      "rank": 14,
+      "phrase": "games not too hard for beginners",
+      "intent_type": "difficulty",
+      "pattern": "games {difficulty qualifier}",
+      "title_docs": 3,
+      "share_pct": 0.37,
+      "possible_site_target": null,
+      "evidence_titles": [
+        "Games like Fortnite that are not too hard for beginners and fight are in the teams of 50v50 or 20v20 or something like that",
+        "1 vs 1 PC fighting game for a beginner ?",
+        "Game recommendations on pc for a beginner"
+      ],
+      "note": "门槛/易上手诉求；站内 difficult/punishing 是反向标签，缺少正向承接。"
+    },
+    {
+      "rank": 15,
+      "phrase": "games like arma but single player",
+      "intent_type": "reference+modifier",
+      "pattern": "games like {reference} but {modifier}",
+      "title_docs": 1,
+      "share_pct": 0.12,
+      "possible_site_target": null,
+      "evidence_titles": [
+        "Looking for something like ARMA, but single player."
+      ],
+      "note": "真实语料中 but + 单人的 negate 型意图，频次仅 1，作为高价值长尾样本保留。"
+    }
+  ]
+}

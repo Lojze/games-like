@@ -824,6 +824,19 @@ a {
   color: var(--color-neon);
 }
 
+/* FAQ 问答模块：h2 沿用 seo-copy 标题样式，h3 作为具体问题 */
+.faq-block {
+  margin-top: 18px;
+}
+
+.faq-block__question {
+  margin: 4px 0 10px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--color-frost);
+}
+
 /* ── 响应式 ─────────────────────────────────────────────────── */
 @media (max-width: 900px) {
   .game-grid--popular {
