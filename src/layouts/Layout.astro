@@ -64,15 +64,15 @@ const ogImageURL = new URL(ogImage, base).href;
          value 不是 HTML meta 的标准属性，用展开写法输出以通过 astro check 的类型检查 -->
     <meta {...{ name: 'impact-site-verification', value: '65048ae8-9f65-49ac-b666-f4adcee9c6e1' }} />
 
-    <!-- TODO(AdSense): 拿到发布商 ID 后，把下面两处 ca-pub-XXXXXXXXXXXXXXXX 换成真实的 ca-pub-xxxxxxxxxxxxxxxx。
-         在 ID 就位并审核通过前，只保留这段加载脚本用于站点验证，不要添加 <ins class="adsbygoogle"> 广告单元。
-         is:inline 保证 Astro 原样输出该标签，AdSense 爬虫可直接读到 data-ad-client。 -->
+    <!-- AdSense 站点验证：官方加载脚本，发布商 ID ca-pub-5104368236484516。
+         当前只用于站点验证，尚未放置任何广告单元。
+         is:inline 保证 Astro 原样输出该标签；data-ad-client 与主脚本客户端 ID 保持一致。 -->
     <script
       is:inline
       async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5104368236484516"
       crossorigin="anonymous"
-      data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+      data-ad-client="ca-pub-5104368236484516"
     ></script>
 
     <link rel="sitemap" href="/sitemap-index.xml" />
