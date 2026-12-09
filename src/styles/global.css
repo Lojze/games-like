@@ -1694,6 +1694,39 @@ a {
   color: var(--color-dim);
 }
 
+/* 页脚联系入口：整行展示，与合规链接同色系（浅灰字，hover 变亮） */
+.site-footer__contact {
+  flex: 1 0 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  color: var(--color-mist);
+  font-size: 0.82rem;
+}
+
+.site-footer .site-footer__email {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-mist);
+  text-decoration: none;
+}
+
+.site-footer .site-footer__email:hover {
+  color: var(--color-neon);
+  text-decoration: underline;
+}
+
+.site-footer__email svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
 @media (max-width: 680px) {
   .trailer-modal {
     padding: 10px;
