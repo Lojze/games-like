@@ -80,7 +80,8 @@ const ogImageURL = new URL(ogImage, base).href;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {/* noindex, follow：B 层长尾页不进索引，但保留出站爬行以发现站内其它页面 */}
+    {noindex && <meta name="robots" content="noindex, follow" />}
 
     <!-- Open Graph -->
     <meta property="og:type" content={ogType} />

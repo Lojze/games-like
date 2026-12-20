@@ -7,11 +7,13 @@ interface Props {
   ogTitle?: string;
   ogDescription?: string;
   ogImage?: string;
+  /** B 层长尾页：noindex,follow，保留用户访问与内链发现 */
+  noindex?: boolean;
   /** 详情页用窄栏，首页用宽栏 */
   narrow?: boolean;
 }
 
-const { title, description, ogTitle, ogDescription, ogImage, narrow = false } = Astro.props;
+const { title, description, ogTitle, ogDescription, ogImage, noindex = false, narrow = false } = Astro.props;
 ---
 
 <Layout
@@ -20,6 +22,7 @@ const { title, description, ogTitle, ogDescription, ogImage, narrow = false } = 
   ogTitle={ogTitle}
   ogDescription={ogDescription}
   ogImage={ogImage}
+  noindex={noindex}
 >
   {/* 把页面的 head 具名槽透传给 Layout 的 <head>，用于 JSON-LD 等结构化数据 */}
   <slot name="head" slot="head" />

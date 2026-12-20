@@ -1,6 +1,24 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+/**
+ * SEO 分层：B 层长尾页加 noindex,follow，同时从 sitemap 移除。
+ * 分层来自 data/seo-tiers.json（scripts/classify-tiers.ts 生成）。
+ * 文件缺失时退化为空集合，保证构建不中断。
+ */
+const seoTiers = (() => {
+  try {
+    return JSON.parse(
+      readFileSync(resolve(process.cwd(), 'data/seo-tiers.json'), 'utf8'),
+    );
+  } catch {
+    return { tiers: { B: [] } };
+  }
+})();
+const noindexSlugs = new Set(seoTiers?.tiers?.B ?? []);
 
 /**
  * sitemap 的 lastmod 统一取「本次构建时间」。
@@ -42,8 +60,14 @@ export default defineConfig({
 
   integrations: [
     sitemap({
-      // robots.txt 是给爬虫看的元文件，不需要出现在站点地图里
-      filter: (page) => !page.endsWith('robots.txt'),
+      // robots.txt 是给爬虫看的元文件，不需要出现在站点地图里；
+      // B 层长尾页已 noindex，从 sitemap 移除（页面本身保留，用户与站内链接仍可发现）
+      filter: (page) => {
+        if (page.endsWith('robots.txt')) return false;
+        const match = /\/games-like\/([^/]+?)(?:\/|\.html)?$/.exec(page);
+        if (match && noindexSlugs.has(match[1])) return false;
+        return true;
+      },
 
       // 给每条 URL 补上 lastmod 与分级 priority。
       // serialize 的返回值会「整体替换」该条目的数据，所以必须用 ...item

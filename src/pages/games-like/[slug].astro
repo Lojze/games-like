@@ -162,6 +162,19 @@ export async function getStaticPaths() {
   const reasons = JSON.parse(
     readFileSync(resolve(dataDir, 'reasons.json'), 'utf8'),
   ) as Record<string, Record<string, string>>;
+  // SEO 分层：B 层长尾页保留给用户访问，但加 noindex,follow 并从 sitemap 移除。
+  // 文件缺失时全部按可索引处理，避免构建因策略文件缺失而中断。
+  type TierFile = { bySlug?: Record<string, 'S' | 'A' | 'B'> };
+  const tierBySlug: Record<string, 'S' | 'A' | 'B'> = (() => {
+    try {
+      const parsed = JSON.parse(
+        readFileSync(resolve(dataDir, 'seo-tiers.json'), 'utf8'),
+      ) as TierFile;
+      return parsed.bySlug ?? {};
+    } catch {
+      return {};
+    }
+  })();
   const gameBySlug = new Map(games.map((game) => [game.slug, game]));
 
   return Object.entries(matches).map(([slug, recommendations]) => {
@@ -172,6 +185,8 @@ export async function getStaticPaths() {
     return {
       params: { slug },
       props: {
+        // B 层长尾页保留内容与内链，但不进索引；S/A 层与缺省均保持可索引。
+        noindex: tierBySlug[slug] === 'B',
         name: game?.name ?? slug,
         quickAnswer,
         ownFeelTags,
@@ -225,6 +240,7 @@ export async function getStaticPaths() {
 }
 
 const {
+  noindex,
   name,
   quickAnswer,
   ownFeelTags,
@@ -238,6 +254,7 @@ const {
   ownMovies,
   recommendations,
 } = Astro.props as {
+  noindex: boolean;
   name: string;
   quickAnswer: string;
   ownFeelTags: string[];
@@ -418,6 +435,7 @@ const faqJson = serializeLd(faqSchema);
   description={quickAnswer}
   ogTitle={seoTitle}
   ogDescription={quickAnswer}
+  noindex={noindex}
   narrow
 >
   <Fragment slot="head">
