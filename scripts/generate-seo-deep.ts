@@ -91,6 +91,13 @@ const prettyTag = (tag: string): string => tag.replace(/-/g, ' ').replace(/\b\w/
 const lowerTag = (tag: string): string => prettyTag(tag).toLowerCase();
 const article = (word: string): string => (/^[aeiou]/i.test(word) ? 'an' : 'a');
 
+/** 内链块可见文本词数：标题 + 引导语 + 每条 "Games like {name}" 锚文本 */
+const considerLinksWords = (names: string[]): number => {
+  if (!names.length) return 0;
+  const lead = 'If you liked also consider More games chosen for the same feeling each with its own list of feel matched picks These are other games picked for the same feeling Each links to its own list of feel matched recommendations';
+  return words(lead) + names.reduce((sum, n) => sum + 2 + words(n), 0);
+};
+
 /** 扩写一条 Why：原句 + 基于真实 shared_tags 的体验句，按句数目标截断 */
 function expandWhy(
   original: string,
@@ -189,14 +196,17 @@ for (const [slug, { hook }] of Object.entries(ALL_HOOKS)) {
     ? { forYou: '', notForYou: '', difference: '' }
     : { forYou, notForYou, difference };
 
-  // 新增词数 = 三个决策块 + 扩写新增的 Why 句子（对比原句）；
-  // 总词数 = 上面全部 + 原有 Why 原句（用于说明页面整体独有文本量）
-  const blockWords = words(forYou) + words(notForYou) + words(difference) + words(considerNames.join(' '));
+  // 新增词数 = 决策块可见文本（S/A-major）+ 内链块可见文本 + Why 扩写增量；
+  // 内链锚文本统一按 "Games like {name}" 计，与页面渲染一致。
+  const decideWords = tier === 'A-minor'
+    ? 0
+    : words(forYou) + words(notForYou) + words(difference);
+  const considerBlockWords = considerLinksWords(considerNames); // 标题+引导语+锚文本
   const originalWhyWords = Object.values(reasons[slug] ?? {}).reduce((sum, w) => sum + words(w), 0);
   const expandedWhyWords = Object.values(why).reduce((sum, w) => sum + words(w), 0);
   const addedWhyWords = Math.max(0, expandedWhyWords - originalWhyWords);
-  const wordCount = blockWords + addedWhyWords; // 新增独有文本量
-  const totalWordCount = blockWords + expandedWhyWords; // 含原有 Why 的全量
+  const wordCount = decideWords + considerBlockWords + addedWhyWords; // 新增独有文本量
+  const totalWordCount = wordCount + originalWhyWords; // 含原有 Why 的全量
 
   out[slug] = { tier, why, decide, consider, wordCount, totalWordCount };
 }
