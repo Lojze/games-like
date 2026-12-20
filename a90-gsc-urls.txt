@@ -1,0 +1,71 @@
+# GSC 手动请求索引 — S25 + A-major7 共 32 页
+
+## S 层（25 页）
+1. https://playbyfeel.fun/games-like/a-space-for-the-unbound
+2. https://playbyfeel.fun/games-like/bastion
+3. https://playbyfeel.fun/games-like/dark-souls-prepare-to-die-edition
+4. https://playbyfeel.fun/games-like/dragon-age-inquisition
+5. https://playbyfeel.fun/games-like/dust-an-elysian-tail
+6. https://playbyfeel.fun/games-like/final-fantasy-iv
+7. https://playbyfeel.fun/games-like/god-of-war-2
+8. https://playbyfeel.fun/games-like/hades-2018
+9. https://playbyfeel.fun/games-like/half-life
+10. https://playbyfeel.fun/games-like/hollow-knight
+11. https://playbyfeel.fun/games-like/monster-hunter-world-2
+12. https://playbyfeel.fun/games-like/night-in-the-woods
+13. https://playbyfeel.fun/games-like/nioh-2-the-complete-edition
+14. https://playbyfeel.fun/games-like/ori-and-the-will-of-the-wisps
+15. https://playbyfeel.fun/games-like/owlboy
+16. https://playbyfeel.fun/games-like/pony-island
+17. https://playbyfeel.fun/games-like/psychonauts
+18. https://playbyfeel.fun/games-like/ratchet-clank-rift-apart
+19. https://playbyfeel.fun/games-like/shadows-die-twice
+20. https://playbyfeel.fun/games-like/the-stanley-parable
+21. https://playbyfeel.fun/games-like/the-stanley-parable-ultra-deluxe
+22. https://playbyfeel.fun/games-like/the-witcher-3-wild-hunt
+23. https://playbyfeel.fun/games-like/the-witness
+24. https://playbyfeel.fun/games-like/undertale
+25. https://playbyfeel.fun/games-like/world-of-goo
+
+## A-major（7 页，S 层标准深做）
+1. https://playbyfeel.fun/games-like/inside
+2. https://playbyfeel.fun/games-like/half-life-2
+3. https://playbyfeel.fun/games-like/fez
+4. https://playbyfeel.fun/games-like/threes
+5. https://playbyfeel.fun/games-like/florence
+6. https://playbyfeel.fun/games-like/grindstone-2
+7. https://playbyfeel.fun/games-like/year-walk
+
+## 纯 URL 列表（便于批量提交）
+https://playbyfeel.fun/games-like/a-space-for-the-unbound
+https://playbyfeel.fun/games-like/bastion
+https://playbyfeel.fun/games-like/dark-souls-prepare-to-die-edition
+https://playbyfeel.fun/games-like/dragon-age-inquisition
+https://playbyfeel.fun/games-like/dust-an-elysian-tail
+https://playbyfeel.fun/games-like/final-fantasy-iv
+https://playbyfeel.fun/games-like/god-of-war-2
+https://playbyfeel.fun/games-like/hades-2018
+https://playbyfeel.fun/games-like/half-life
+https://playbyfeel.fun/games-like/hollow-knight
+https://playbyfeel.fun/games-like/monster-hunter-world-2
+https://playbyfeel.fun/games-like/night-in-the-woods
+https://playbyfeel.fun/games-like/nioh-2-the-complete-edition
+https://playbyfeel.fun/games-like/ori-and-the-will-of-the-wisps
+https://playbyfeel.fun/games-like/owlboy
+https://playbyfeel.fun/games-like/pony-island
+https://playbyfeel.fun/games-like/psychonauts
+https://playbyfeel.fun/games-like/ratchet-clank-rift-apart
+https://playbyfeel.fun/games-like/shadows-die-twice
+https://playbyfeel.fun/games-like/the-stanley-parable
+https://playbyfeel.fun/games-like/the-stanley-parable-ultra-deluxe
+https://playbyfeel.fun/games-like/the-witcher-3-wild-hunt
+https://playbyfeel.fun/games-like/the-witness
+https://playbyfeel.fun/games-like/undertale
+https://playbyfeel.fun/games-like/world-of-goo
+https://playbyfeel.fun/games-like/inside
+https://playbyfeel.fun/games-like/half-life-2
+https://playbyfeel.fun/games-like/fez
+https://playbyfeel.fun/games-like/threes
+https://playbyfeel.fun/games-like/florence
+https://playbyfeel.fun/games-like/grindstone-2
+https://playbyfeel.fun/games-like/year-walk
