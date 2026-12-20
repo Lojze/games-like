@@ -17,6 +17,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { DEEP_HOOKS } from '../config/seo-deep-content.ts';
+import { TAG_FLAVOR } from '../config/why-it-fits.ts';
 import {
   hash32,
   VariantPicker,
@@ -86,43 +87,61 @@ const picker = new VariantPicker();
 const pick = (slug: string, slot: string, pool: readonly string[], salt = ''): string =>
   pool[picker.pick(slug, slot, pool.length, salt)];
 
-// 体验短语池（12 条，覆盖六类 feel）。短语全部取自 config/why-it-fits.ts 的
-// TAG_FLAVOR（站内真实数据），不是新编造的文案。
-//
-// 每条提供两个变体，配合子项 1 的冠词根因修复：
-//   - withArticle：方案 a 使用——变体池骨架已去掉冠词，由 flavor 自带冠词；
-//   - bare：备用，供将来仍需「骨架自带冠词」的模板（方案 b）使用，调用方
-//     通过 flavorText(entry, false) 取用，避免再次出现 "the a ..." 叠加。
+// 体验短语池：覆盖全部 19 个 feel tag。
+// 数据源优先级：
+//   1) config/why-it-fits.ts 的 TAG_FLAVOR（15 tag × 4 条真实短语，站内既有数据）；
+//   2) 缺失的 4 个 tag 按用户确认方案补齐：
+//      - cozy：复制 cute 的 4 条（cute 仍保留自己的 4 条）；
+//      - satisfying：复制 difficult + punishing 的 4 条；
+//      - immersive：复原旧池 1 条 + 新写 1 条；
+//      - linear：复原旧池 1 条 + 新写 1 条。
+// 每条提供两个变体，配合冠词根因修复：
+//   - withArticle：方案 a 使用——骨架已去掉冠词，由 flavor 自带冠词；
+//   - bare：供「骨架自带冠词」的模板（方案 b）备用，避免 "the a ..." 叠加。
 interface FlavorEntry {
   tag: string;
   withArticle: string;
   bare: string;
 }
-const FLAVOR_POOL: readonly FlavorEntry[] = [
-  // atmospheric（2）
-  { tag: 'atmospheric', withArticle: 'a world that gets under your skin', bare: 'world that gets under your skin' },
-  { tag: 'atmospheric', withArticle: 'mood that lingers after the screen goes dark', bare: 'mood that lingers after the screen goes dark' },
-  // story-rich（2）
-  { tag: 'story-rich', withArticle: 'a story worth clearing an evening for', bare: 'story worth clearing an evening for' },
-  { tag: 'story-rich', withArticle: 'characters you keep thinking about afterwards', bare: 'characters you keep thinking about afterwards' },
-  // dark（2）
-  { tag: 'dark', withArticle: 'a slow, lingering sense of dread', bare: 'slow, lingering sense of dread' },
-  { tag: 'dark', withArticle: 'shadow and sound doing the work', bare: 'shadow and sound doing the work' },
-  // cozy（2，取自 cute 标签的真实短语）
-  { tag: 'cozy', withArticle: 'an unselfconscious warmth', bare: 'unselfconscious warmth' },
-  { tag: 'cozy', withArticle: 'soft edges and small comforts', bare: 'soft edges and small comforts' },
-  // difficult（2）
-  { tag: 'difficult', withArticle: 'the satisfaction of finally getting it right', bare: 'satisfaction of finally getting it right' },
-  { tag: 'difficult', withArticle: 'steep lessons followed by real payoff', bare: 'steep lessons followed by real payoff' },
-  // short-session（2）
-  { tag: 'short-session', withArticle: 'a complete loop in twenty minutes', bare: 'complete loop in twenty minutes' },
-  { tag: 'short-session', withArticle: 'that just-one-more momentum', bare: 'just-one-more momentum' },
+const mkFlavor = (tag: string, withArticle: string, bare: string): FlavorEntry => ({ tag, withArticle, bare });
+
+/** TAG_FLAVOR 的短语多数自带冠词（a/an/the）；bare 变体去掉首冠词 */
+const stripArticle = (phrase: string): string => phrase.replace(/^(a|an|the)\s+/i, '');
+
+/** 从 TAG_FLAVOR 构建某 tag 的 4 条 FlavorEntry */
+const entriesFrom = (tag: string, phrases: readonly string[]): FlavorEntry[] =>
+  phrases.map((p) => mkFlavor(tag, p, stripArticle(p)));
+
+// tag → 4 条 flavor（19 tag 全覆盖）
+const FLAVOR_BY_TAG: Record<string, FlavorEntry[]> = {};
+for (const [tag, phrases] of Object.entries(TAG_FLAVOR)) {
+  FLAVOR_BY_TAG[tag] = entriesFrom(tag, phrases);
+}
+// cozy ← cute 的 4 条（复制，cute 保留）
+FLAVOR_BY_TAG['cozy'] = entriesFrom('cozy', TAG_FLAVOR['cute']);
+// satisfying ← difficult(2) + punishing(2) 的 4 条
+FLAVOR_BY_TAG['satisfying'] = entriesFrom('satisfying', [
+  TAG_FLAVOR['difficult'][0], TAG_FLAVOR['difficult'][2],
+  TAG_FLAVOR['punishing'][0], TAG_FLAVOR['punishing'][2],
+]);
+// immersive：复原旧池 1 条 + 新写 1 条（基于 Thief/System Shock/Deus Ex 的第一人称沉浸体验）
+FLAVOR_BY_TAG['immersive'] = [
+  mkFlavor('immersive', 'a place you settle into rather than watch', 'place you settle into rather than watch'),
+  mkFlavor('immersive', 'a world that holds you inside its own rhythm', 'world that holds you inside its own rhythm'),
 ];
+// linear：复原旧池 1 条 + 新写 1 条（基于 Half-Life/Call of Duty/Brothers 的单线叙事体验）
+FLAVOR_BY_TAG['linear'] = [
+  mkFlavor('linear', 'a path that knows exactly where it is going', 'path that knows exactly where it is going'),
+  mkFlavor('linear', 'a story that unfolds in a deliberate order', 'story that unfolds in a deliberate order'),
+];
+
 const FALLBACK: FlavorEntry = {
   tag: 'fallback',
   withArticle: 'a rhythm of tension and release',
   bare: 'rhythm of tension and release',
 };
+// 全量池（用于 feel=0 极端情况的通用 fallback），tag 去重后的全部短语
+const FLAVOR_POOL_ALL: FlavorEntry[] = Object.values(FLAVOR_BY_TAG).flat();
 
 /** 取 flavor 文本：needArticle=true 用带冠词变体（方案 a 默认），false 用无冠词变体 */
 const flavorText = (entry: FlavorEntry, needArticle = true): string =>
@@ -132,47 +151,141 @@ const prettyTag = (tag: string): string => tag.replace(/-/g, ' ').replace(/\b\w/
 const lowerTag = (tag: string): string => prettyTag(tag).toLowerCase();
 const article = (word: string): string => (/^[aeiou]/i.test(word) ? 'an' : 'a');
 
+/* ---------------- flavor 取用：按该页真实 feel tag 轮转 ---------------- */
+
+/** tag 共现矩阵 co[a][b] = a 与 b 在同一条推荐 shared_tags 中同时出现的次数 */
+const co: Record<string, Record<string, number>> = {};
+for (const recs of Object.values(matches)) {
+  for (const r of recs) {
+    const tags = [...new Set(r.shared_tags ?? [])];
+    for (let i = 0; i < tags.length; i++) {
+      for (let j = i + 1; j < tags.length; j++) {
+        (co[tags[i]] ??= {})[tags[j]] = (co[tags[i]][tags[j]] ?? 0) + 1;
+        (co[tags[j]] ??= {})[tags[i]] = (co[tags[j]][tags[i]] ?? 0) + 1;
+      }
+    }
+  }
+}
+/** 某 tag 的最近邻：共现次数降序（用于 feel<4 类时补足） */
+const neighborsOf = (tag: string): string[] =>
+  Object.entries(co[tag] ?? {}).sort((a, b) => b[1] - a[1]).map(([t]) => t);
+
 /**
- * 一页的 flavor 序列：固定使用 12 条全局池顺序，起点由 slug hash 决定。
- * 关键：序列必须只依赖 slug，不能依赖单条 rec 的 sharedTags——否则同页 8 条
- * rec 的 tags 各异会让 seq 每次重排不同，index 0..7 就可能取到同一 flavor。
- * 序列长度恒为 12 > 同页 8 条，因此 seq[(start + i) % 12]（i=0..7）必落在
- * 8 个不同池位——同页 8 条 Why 的首句 flavor 互不重复；跨页因 start 不同而
- * 组合不同。
- *
- * 每条 Why 的首句 / 中间句 / 尾句分别取 seq 上偏移 0 / 4 / 8 的 flavor，
- * 使同一条 Why 三句之间也不重复。所有短语都来自站内真实 TAG_FLAVOR。
+ * 一页的 feel tag 权重排序：按该 tag 在 matches 推荐里累计 score 降序。
+ * 无分数（score=0）时按 feel 列表原始顺序（feelTags 已是编辑器有序列表）。
  */
-function flavorSeq(slug: string): { seq: FlavorEntry[]; start: number } {
-  const seq = [...FLAVOR_POOL];
-  return { seq, start: hash32(`${slug}::flavor`) % seq.length };
+function rankedFeel(slug: string): string[] {
+  const tags = feelTags[slug] ?? [];
+  if (!tags.length) return [];
+  const score = new Map<string, number>();
+  for (const r of matches[slug] ?? []) {
+    const st = new Set(r.shared_tags ?? []);
+    for (const t of tags) if (st.has(t)) score.set(t, (score.get(t) ?? 0) + (r.score ?? 0));
+  }
+  return [...tags].sort((a, b) => {
+    const sa = score.get(a) ?? 0, sb = score.get(b) ?? 0;
+    if (sa !== sb) return sb - sa;
+    return tags.indexOf(a) - tags.indexOf(b);
+  });
+}
+
+/**
+ * 构建一页 8 条 Why 的 flavor 计划（首句 flavor 序列）。
+ * 规则（用户确认方案）：
+ *   - 该页 feel 按权重降序，取前 4 类（>4 类截断，<4 类用共现最近邻补足到 4 类）；
+ *   - 每类取 2 条 flavor → 8 条；
+ *   - 短语去重：cozy/cute 等重叠短语跳过已用，保证 8 条首句 flavor 字符串互不重复；
+ *   - feel=0 极端页：用全池 fallback 顺序，不足则用通用短语补，标记 usedFallback。
+ * 返回 plan[i] 供第 i 条 Why 首句使用。
+ */
+function buildFlavorPlan(slug: string): { plan: FlavorEntry[]; usedFallback: boolean } {
+  const ranked = rankedFeel(slug);
+  // feel=0：通用池兜底，不 noindex，标记
+  if (!ranked.length) {
+    const plan = [...FLAVOR_POOL_ALL].slice(0, 8);
+    while (plan.length < 8) plan.push(FALLBACK);
+    return { plan, usedFallback: true };
+  }
+
+  // 取前 4 类；不足 4 类用最近邻补足（排除已选、排除无 flavor 的 tag）
+  const classes = ranked.slice(0, 4);
+  const seenClass = new Set(classes);
+  for (const c of [...classes]) {
+    for (const nb of neighborsOf(c)) {
+      if (classes.length >= 4) break;
+      if (!seenClass.has(nb) && FLAVOR_BY_TAG[nb]) {
+        classes.push(nb);
+        seenClass.add(nb);
+      }
+    }
+    if (classes.length >= 4) break;
+  }
+
+  // 每类取 2 条，字符串去重（重叠短语跳过已用）；不足 8 条用最近邻/全池补
+  const plan: FlavorEntry[] = [];
+  const usedPhrase = new Set<string>();
+  const take = (tag: string, want: number): number => {
+    let got = 0;
+    for (const e of FLAVOR_BY_TAG[tag] ?? []) {
+      if (got >= want) break;
+      if (usedPhrase.has(e.withArticle)) continue;
+      usedPhrase.add(e.withArticle);
+      plan.push(e);
+      got++;
+    }
+    return got;
+  };
+  for (const c of classes) take(c, 2);
+  let usedFallback = false;
+  if (plan.length < 8) {
+    // 先按最近邻扩展类继续取，仍不足则用全池（含通用短语）兜底
+    for (const c of [...classes]) {
+      for (const nb of neighborsOf(c)) {
+        if (plan.length >= 8) break;
+        if (!seenClass.has(nb) && FLAVOR_BY_TAG[nb]) {
+          seenClass.add(nb);
+          take(nb, 2);
+        }
+      }
+      if (plan.length >= 8) break;
+    }
+  }
+  if (plan.length < 8) {
+    usedFallback = true;
+    for (const e of FLAVOR_POOL_ALL) {
+      if (plan.length >= 8) break;
+      if (usedPhrase.has(e.withArticle)) continue;
+      usedPhrase.add(e.withArticle);
+      plan.push(e);
+    }
+    while (plan.length < 8) plan.push(FALLBACK);
+  }
+  return { plan: plan.slice(0, 8), usedFallback };
 }
 
 /**
  * 扩写一条 Why：首句（24 套模板池按 slug band 选）+ 体验句，按句数截断。
  *
- * 阶段二补丁（去模板化）：
- *   - 首句：从 WHY_FIRST_BANDS 的 3 个 band 中按 slug hash 选一个，同页 8 条
+ * 阶段二补丁：
+ *   - 首句骨架：从 WHY_FIRST_BANDS 的 3 个 band 中按 slug hash 选一个，同页 8 条
  *     取该 band 的 8 套模板（index 0..7），同页不重复；跨页 band 不同则首句
- *     集合完全不重叠，彻底消除逐字相同的完整句子。{A}/{B}/{K} 仍为真实数据。
- *   - 中间句 / 尾句：从 WHY_MIDDLE / WHY_TAIL 变体池按 (slug, index) 选择。
- *   - 体验短语：从 12 条真实 FLAVOR_POOL 按 (slug, index) 取，同页 8 条首句
- *     flavor 互不重复；每条 Why 的首/中/尾取偏移 0/4/8，三句之间也不撞。
+ *     集合完全不重叠。{A}/{B}/{K} 仍为真实数据。
+ *   - 体验短语：由 buildFlavorPlan 按该页真实 feel tag 轮转生成 8 条（每类 2 条，
+ *     不足按共现最近邻补足，重叠短语去重）。首句取 plan[index]，8 条首句互不重复；
+ *     中间句/尾句分别取 plan[(index+2)%8] / plan[(index+4)%8]，三句之间也不撞，
+ *     且 flavor 所属 tag 均为该页 feel（或最近邻）。保留 withArticle/bare 双变体。
  */
 function expandWhy(
   sourceName: string,
   recName: string,
   targetSentences: number,
   index: number,
-  slug: string,
   firstTemplates: readonly string[],
   midTemplates: readonly string[],
   tailTemplates: readonly string[],
+  plan: readonly FlavorEntry[],
 ): string {
-  // 该页的 flavor 序列（12 条，真实短语，顺序只依赖 slug）。首/中/尾取偏移 0/4/8：
-  // 同页 8 条的首句各占一个池位（互不重复）；同一条 Why 三句也不撞。
-  const { seq, start } = flavorSeq(slug);
-  const at = (k: number): FlavorEntry => seq[(start + k) % seq.length] ?? FALLBACK;
+  const at = (k: number): FlavorEntry => plan[k % plan.length] ?? FALLBACK;
 
   // 首句：24 套骨架按 slug band 选，体验短语 {K} 带冠词（方案 a）。
   const firstTpl = firstTemplates[index % firstTemplates.length];
@@ -188,7 +301,7 @@ function expandWhy(
   // 追加句上限：S/A-major 加 2 句（共 3 句），A-minor 只加 1 句（共 2 句）。
   const extra = targetSentences >= 5 ? 2 : 1;
   if (extra >= 1) {
-    const midEntry = at(index + 4);
+    const midEntry = at(index + 2);
     const midTpl = midTemplates[index % midTemplates.length];
     sentences.push(
       midTpl
@@ -197,7 +310,7 @@ function expandWhy(
     );
   }
   if (extra >= 2) {
-    const tailEntry = at(index + 8);
+    const tailEntry = at(index + 4);
     const tailTpl = tailTemplates[index % tailTemplates.length];
     sentences.push(tailTpl.replace('{flavor}', flavorText(tailEntry, true)));
   }
@@ -327,11 +440,13 @@ for (const [slug, { hook }] of sortedHooks) {
   const midTemplates = WHY_MIDDLE_BANDS[whyBand];
   const tailTemplates = WHY_TAIL_BANDS[whyBand];
 
-  // Why 扩写：首句/中间句/尾句骨架按 band 选，内容主体仍为真实数据
+  // Why 扩写：首句/中间句/尾句骨架按 band 选；flavor 按该页真实 feel tag 轮转
+  const { plan: flavorPlan, usedFallback } = buildFlavorPlan(slug);
+  if (usedFallback) console.warn(`[flavor fallback] ${slug}: feel tag 不足或重叠，已用最近邻/通用池补足`);
   const why: Record<string, string> = {};
   (matches[slug] ?? []).forEach((rec, i) => {
     const recName = nameOf(rec.slug);
-    why[rec.slug] = expandWhy(name, recName, targetSentences, i, slug, firstTemplates, midTemplates, tailTemplates);
+    why[rec.slug] = expandWhy(name, recName, targetSentences, i, firstTemplates, midTemplates, tailTemplates, flavorPlan);
   });
 
   // 决策块 1：适合谁 / 不适合谁（骨架走变体池，hook / feel / 体裁 / 评分数据不改）

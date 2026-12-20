@@ -104,7 +104,7 @@ const TAG_PRIORITY: readonly string[] = [
 ];
 
 /** 每个感受标签的 4 条体验名词短语（不能出现标签名本身） */
-const TAG_FLAVOR: Record<string, readonly string[]> = {
+export const TAG_FLAVOR: Record<string, readonly string[]> = {
   'atmospheric': [
     'a world that gets under your skin',
     'mood that lingers after the screen goes dark',
