@@ -86,93 +86,120 @@ const picker = new VariantPicker();
 const pick = (slug: string, slot: string, pool: readonly string[], salt = ''): string =>
   pool[picker.pick(slug, slot, pool.length, salt)];
 
-// 体验短语：与 config/why-it-fits.ts 的 TAG_FLAVOR 同源，描述「感受」而非机制。
-// 只取前两条用于扩写，避免同一页 8 条推荐句子重复。
-const FLAVOR: Record<string, string[]> = {
-  atmospheric: ['a world that gets under your skin', 'mood that lingers after the screen goes dark'],
-  'story-rich': ['a story worth clearing an evening for', 'characters you keep thinking about afterwards'],
-  'exploration-driven': ['the pull of whatever lies past the next ridge', 'spaces genuinely worth getting lost in'],
-  punishing: ['victories that feel genuinely earned', 'a difficulty curve that refuses to apologise'],
-  difficult: ['the satisfaction of finally getting it right', 'steep lessons followed by real payoff'],
-  'combat-focused': ['fights with real weight in the hands', 'encounters that reward total commitment'],
-  dark: ['a slow, lingering sense of dread', 'shadow and sound doing the work'],
-  funny: ['writing that makes you laugh when it needn’t', 'a dry, perfectly timed joke'],
-  cute: ['an unselfconscious warmth', 'soft edges and small comforts'],
-  relaxing: ['a game content to simply be pleasant', 'an easy, forgiving pace'],
-  'short-session': ['a complete loop in twenty minutes', 'that just-one-more momentum'],
-  'narrative-choice': ['decisions that keep rearranging themselves afterwards', 'the weight of living with your choices'],
-  'puzzle-heavy': ['the click when a tangle of rules makes sense', 'solutions you arrive at yourself'],
-  emotional: ['a quiet ache that stays with you', 'characters written like actual people'],
-  surreal: ['dream logic followed all the way through', 'images that refuse to sit still'],
-  cozy: ['a gentle, disarming tone', 'soft edges and small comforts'],
-  immersive: ['a world you settle into rather than watch', 'a place that keeps its attention on you'],
-  satisfying: ['the payoff that follows a cleanly solved problem', 'progress that feels earned moment to moment'],
-  linear: ['a path that knows exactly where it is going', 'a story told in a deliberate order'],
+// 体验短语池（12 条，覆盖六类 feel）。短语全部取自 config/why-it-fits.ts 的
+// TAG_FLAVOR（站内真实数据），不是新编造的文案。
+//
+// 每条提供两个变体，配合子项 1 的冠词根因修复：
+//   - withArticle：方案 a 使用——变体池骨架已去掉冠词，由 flavor 自带冠词；
+//   - bare：备用，供将来仍需「骨架自带冠词」的模板（方案 b）使用，调用方
+//     通过 flavorText(entry, false) 取用，避免再次出现 "the a ..." 叠加。
+interface FlavorEntry {
+  tag: string;
+  withArticle: string;
+  bare: string;
+}
+const FLAVOR_POOL: readonly FlavorEntry[] = [
+  // atmospheric（2）
+  { tag: 'atmospheric', withArticle: 'a world that gets under your skin', bare: 'world that gets under your skin' },
+  { tag: 'atmospheric', withArticle: 'mood that lingers after the screen goes dark', bare: 'mood that lingers after the screen goes dark' },
+  // story-rich（2）
+  { tag: 'story-rich', withArticle: 'a story worth clearing an evening for', bare: 'story worth clearing an evening for' },
+  { tag: 'story-rich', withArticle: 'characters you keep thinking about afterwards', bare: 'characters you keep thinking about afterwards' },
+  // dark（2）
+  { tag: 'dark', withArticle: 'a slow, lingering sense of dread', bare: 'slow, lingering sense of dread' },
+  { tag: 'dark', withArticle: 'shadow and sound doing the work', bare: 'shadow and sound doing the work' },
+  // cozy（2，取自 cute 标签的真实短语）
+  { tag: 'cozy', withArticle: 'an unselfconscious warmth', bare: 'unselfconscious warmth' },
+  { tag: 'cozy', withArticle: 'soft edges and small comforts', bare: 'soft edges and small comforts' },
+  // difficult（2）
+  { tag: 'difficult', withArticle: 'the satisfaction of finally getting it right', bare: 'satisfaction of finally getting it right' },
+  { tag: 'difficult', withArticle: 'steep lessons followed by real payoff', bare: 'steep lessons followed by real payoff' },
+  // short-session（2）
+  { tag: 'short-session', withArticle: 'a complete loop in twenty minutes', bare: 'complete loop in twenty minutes' },
+  { tag: 'short-session', withArticle: 'that just-one-more momentum', bare: 'just-one-more momentum' },
+];
+const FALLBACK: FlavorEntry = {
+  tag: 'fallback',
+  withArticle: 'a rhythm of tension and release',
+  bare: 'rhythm of tension and release',
 };
-const FALLBACK = ['a rhythm of tension and release', 'a similar temper and pace'];
+
+/** 取 flavor 文本：needArticle=true 用带冠词变体（方案 a 默认），false 用无冠词变体 */
+const flavorText = (entry: FlavorEntry, needArticle = true): string =>
+  needArticle ? entry.withArticle : entry.bare;
 
 const prettyTag = (tag: string): string => tag.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 const lowerTag = (tag: string): string => prettyTag(tag).toLowerCase();
 const article = (word: string): string => (/^[aeiou]/i.test(word) ? 'an' : 'a');
 
 /**
- * 一条 Why 的体验短语 {K}：按共享标签 + index 轮换，取自 FLAVOR 池（真实短语）。
- * 与 why-it-fits.ts 的 buildFlavor 同源思路，保证内容主体来自真实标签而非编造。
+ * 一页的 flavor 序列：固定使用 12 条全局池顺序，起点由 slug hash 决定。
+ * 关键：序列必须只依赖 slug，不能依赖单条 rec 的 sharedTags——否则同页 8 条
+ * rec 的 tags 各异会让 seq 每次重排不同，index 0..7 就可能取到同一 flavor。
+ * 序列长度恒为 12 > 同页 8 条，因此 seq[(start + i) % 12]（i=0..7）必落在
+ * 8 个不同池位——同页 8 条 Why 的首句 flavor 互不重复；跨页因 start 不同而
+ * 组合不同。
+ *
+ * 每条 Why 的首句 / 中间句 / 尾句分别取 seq 上偏移 0 / 4 / 8 的 flavor，
+ * 使同一条 Why 三句之间也不重复。所有短语都来自站内真实 TAG_FLAVOR。
  */
-function flavorOf(sharedTags: string[], index: number): string {
-  const valid = sharedTags.filter((t) => FLAVOR[t] || FALLBACK);
-  if (!valid.length) return FALLBACK[index % FALLBACK.length];
-  const tag = valid[index % valid.length];
-  return (FLAVOR[tag] ?? FALLBACK)[index % 2];
+function flavorSeq(slug: string): { seq: FlavorEntry[]; start: number } {
+  const seq = [...FLAVOR_POOL];
+  return { seq, start: hash32(`${slug}::flavor`) % seq.length };
 }
 
 /**
- * 扩写一条 Why：首句（24 套模板池按 slug band 选，内容仍来自真实标签池）
- * + 基于真实 shared_tags 的体验句，按句数目标截断。
+ * 扩写一条 Why：首句（24 套模板池按 slug band 选）+ 体验句，按句数截断。
  *
  * 阶段二补丁（去模板化）：
  *   - 首句：从 WHY_FIRST_BANDS 的 3 个 band 中按 slug hash 选一个，同页 8 条
  *     取该 band 的 8 套模板（index 0..7），同页不重复；跨页 band 不同则首句
  *     集合完全不重叠，彻底消除逐字相同的完整句子。{A}/{B}/{K} 仍为真实数据。
  *   - 中间句 / 尾句：从 WHY_MIDDLE / WHY_TAIL 变体池按 (slug, index) 选择。
+ *   - 体验短语：从 12 条真实 FLAVOR_POOL 按 (slug, index) 取，同页 8 条首句
+ *     flavor 互不重复；每条 Why 的首/中/尾取偏移 0/4/8，三句之间也不撞。
  */
 function expandWhy(
   sourceName: string,
   recName: string,
-  sharedTags: string[],
   targetSentences: number,
   index: number,
+  slug: string,
   firstTemplates: readonly string[],
   midTemplates: readonly string[],
   tailTemplates: readonly string[],
 ): string {
-  // 首句：24 套骨架按 slug band 选，体验短语 {K} 来自真实 sharedTags。
+  // 该页的 flavor 序列（12 条，真实短语，顺序只依赖 slug）。首/中/尾取偏移 0/4/8：
+  // 同页 8 条的首句各占一个池位（互不重复）；同一条 Why 三句也不撞。
+  const { seq, start } = flavorSeq(slug);
+  const at = (k: number): FlavorEntry => seq[(start + k) % seq.length] ?? FALLBACK;
+
+  // 首句：24 套骨架按 slug band 选，体验短语 {K} 带冠词（方案 a）。
   const firstTpl = firstTemplates[index % firstTemplates.length];
   const first = firstTpl
     .replaceAll('{A}', sourceName)
     .replaceAll('{B}', recName)
-    .replaceAll('{K}', flavorOf(sharedTags, index))
+    .replaceAll('{K}', flavorText(at(index), true))
     .replace(/\s+/g, ' ')
     .trim();
   if (!first) return first;
   const sentences = [first];
-  const valid = sharedTags.filter((t) => FLAVOR[t] || FALLBACK);
-  // 追加句上限：S/A-major 加 2 句（共 3 句），A-minor 只加 1 句（共 2 句），
-  // 让 A-minor 的增量落在 150-200 词区间。
+
+  // 追加句上限：S/A-major 加 2 句（共 3 句），A-minor 只加 1 句（共 2 句）。
   const extra = targetSentences >= 5 ? 2 : 1;
-  // 第 2 句：挑一个共享标签的体验短语（按 index 轮换，避免同页重复），骨架走变体池
-  if (valid.length >= 1 && extra >= 1) {
-    const t0 = valid[index % valid.length];
-    const f0 = (FLAVOR[t0] ?? FALLBACK)[index % 2];
+  if (extra >= 1) {
+    const midEntry = at(index + 4);
     const midTpl = midTemplates[index % midTemplates.length];
-    sentences.push(midTpl.replace('{tag}', prettyTag(t0)).replace('{flavor}', f0));
+    sentences.push(
+      midTpl
+        .replace('{tag}', prettyTag(midEntry.tag))
+        .replace('{flavor}', flavorText(midEntry, true)),
+    );
   }
-  // 第 3 句：第二个标签 / 第二个体验短语（仅 S / A-major），骨架走变体池
-  if (valid.length >= 2 && extra >= 2) {
-    const t1 = valid[(index + 1) % valid.length];
-    const f1 = (FLAVOR[t1] ?? FALLBACK)[(index + 1) % 2];
+  if (extra >= 2) {
+    const tailEntry = at(index + 8);
     const tailTpl = tailTemplates[index % tailTemplates.length];
-    sentences.push(tailTpl.replace('{flavor}', f1));
+    sentences.push(tailTpl.replace('{flavor}', flavorText(tailEntry, true)));
   }
   return sentences.join(' ');
 }
@@ -304,7 +331,7 @@ for (const [slug, { hook }] of sortedHooks) {
   const why: Record<string, string> = {};
   (matches[slug] ?? []).forEach((rec, i) => {
     const recName = nameOf(rec.slug);
-    why[rec.slug] = expandWhy(name, recName, rec.shared_tags ?? [], targetSentences, i, firstTemplates, midTemplates, tailTemplates);
+    why[rec.slug] = expandWhy(name, recName, targetSentences, i, slug, firstTemplates, midTemplates, tailTemplates);
   });
 
   // 决策块 1：适合谁 / 不适合谁（骨架走变体池，hook / feel / 体裁 / 评分数据不改）

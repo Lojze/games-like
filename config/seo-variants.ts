@@ -178,7 +178,7 @@ export const WHY_FIRST_BANDS: readonly (readonly string[])[] = [
     'Players who stuck with {A} for {K} tend to find the same patience rewarded in {B}.',
     'There is a clear line from {A} to {B}, and it is drawn in {K} rather than in genre labels.',
     '{B} delivers {K} with the same conviction {A} brought, minus the things you did not love.',
-    'Think of {B} as {A} seen from another angle: same {K}, different scenery.',
+    'Think of {B} as {A} seen from another angle: {K}, different scenery.',
   ],
   // band 2 —— 编辑口吻型
   [
@@ -188,7 +188,7 @@ export const WHY_FIRST_BANDS: readonly (readonly string[])[] = [
     '{A} made {K} feel effortless; {B} does much the same, with its own accents.',
     'Where {A} offered {K}, {B} offers a close cousin, familiar without being a copy.',
     'If {A} felt like it was built around {K}, {B} follows the same blueprint.',
-    'You could hand {B} to a fan of {A} and expect the same {K} to land.',
+    'You could hand {B} to a fan of {A} and expect {K} to land.',
     'The overlap between {A} and {B} is {K}, and that is reason enough to start here.',
   ],
 ];
@@ -261,8 +261,8 @@ export const WHY_TAIL_BANDS: readonly (readonly string[])[] = [
     'You will find {flavor} in this one as well, hence the pairing.',
     'On top of that, {flavor} turns up here too, which is enough to justify the match.',
     'It delivers {flavor} just as well, so the two naturally belong on the same list.',
-    'The same {flavor} awaits here, which is reason enough for the pairing.',
-    'That {flavor} carries over, and it is why they sit together here.',
+    'You will find {flavor} waiting here too, which is reason enough for the pairing.',
+    'Expect {flavor} to carry over here too, and that is why they sit together.',
   ],
   // band 1
   [
@@ -271,7 +271,7 @@ export const WHY_TAIL_BANDS: readonly (readonly string[])[] = [
     'Part of the appeal is {flavor}, present here as well.',
     'Add {flavor} to the column, and the two line up neatly.',
     'Rest assured, {flavor} is waiting here as well.',
-    'That {flavor} shows up again, so the match holds.',
+    'And {flavor} shows up here too, so the match holds.',
     'The list puts them together because of {flavor}, plain and simple.',
     'Expect {flavor} on this side too; that is the tie.',
   ],
@@ -280,10 +280,10 @@ export const WHY_TAIL_BANDS: readonly (readonly string[])[] = [
     'Here, {flavor} is part of the deal as well.',
     'You can count on {flavor} here just as much.',
     'Nor is {flavor} absent from this one.',
-    'The {flavor} factor keeps them close.',
-    'Same {flavor}, same feeling, different game.',
-    'It is {flavor} again that earns the spot.',
+    'On top of that, {flavor} keeps them close.',
+    'Expect {flavor} here as well — same feeling, different game.',
+    'Here too, {flavor} is what earns the spot.',
     'This one also brings {flavor} to the table.',
-    'That is {flavor} accounted for on both sides.',
+    'Both games deliver {flavor} in their own way.',
   ],
 ];
