@@ -13,8 +13,6 @@
   },
   "tiers": {
     "S": [
-      "80-days",
-      "a-monsters-expedition",
       "a-space-for-the-unbound",
       "bastion",
       "dark-souls-prepare-to-die-edition",
@@ -22,6 +20,7 @@
       "dust-an-elysian-tail",
       "final-fantasy-iv",
       "god-of-war-2",
+      "hades-2018",
       "half-life",
       "hollow-knight",
       "monster-hunter-world-2",
@@ -31,6 +30,7 @@
       "owlboy",
       "pony-island",
       "psychonauts",
+      "ratchet-clank-rift-apart",
       "shadows-die-twice",
       "the-stanley-parable",
       "the-stanley-parable-ultra-deluxe",
@@ -40,6 +40,8 @@
       "world-of-goo"
     ],
     "A": [
+      "80-days",
+      "a-monsters-expedition",
       "amnesia-the-dark-descent",
       "assassins-creed-iv-black-flag",
       "bioshock-2",
@@ -73,7 +75,6 @@
       "grand-theft-auto-san-andreas",
       "grim-fandango-remastered",
       "grindstone-2",
-      "hades-2018",
       "half-life-2",
       "half-life-2-episode-one",
       "halo-infinite",
@@ -104,7 +105,6 @@
       "portal-2",
       "prince-of-persia-the-sands-of-time",
       "prince-of-persia-the-two-thrones",
-      "ratchet-clank-rift-apart",
       "rayman-legends",
       "rayman-origins",
       "red-dead-redemption",
@@ -284,8 +284,8 @@
     ]
   },
   "bySlug": {
-    "80-days": "S",
-    "a-monsters-expedition": "S",
+    "80-days": "A",
+    "a-monsters-expedition": "A",
     "a-space-for-the-unbound": "S",
     "aliens-go-home-run": "B",
     "amnesia-the-dark-descent": "A",
@@ -381,7 +381,7 @@
     "grindstone-2": "A",
     "guacamelee-gold-edition": "B",
     "guilty-gear-2020": "B",
-    "hades-2018": "A",
+    "hades-2018": "S",
     "half-life": "S",
     "half-life-2": "A",
     "half-life-2-episode-one": "A",
@@ -457,7 +457,7 @@
     "prune": "B",
     "psychonauts": "S",
     "pyre": "B",
-    "ratchet-clank-rift-apart": "A",
+    "ratchet-clank-rift-apart": "S",
     "rayman-legends": "A",
     "rayman-origins": "A",
     "red-dead-redemption": "A",

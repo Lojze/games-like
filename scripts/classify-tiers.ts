@@ -28,7 +28,18 @@ const matches = JSON.parse(readFileSync(resolve(dataDir, 'matches.json'), 'utf8'
 
 // 手动覆盖：阶段二确认名单后在此登记，优先级高于自动计算。
 // 填 'S' | 'A' | 'B'；不在 matches.json 里的 slug 会被忽略。
-const MANUAL_OVERRIDES: Record<string, 'S' | 'A' | 'B'> = {};
+//
+// 阶段二调整（用户 2026-12-20 确认）：score 代理偏向"站内枢纽度"，
+// 会高估高分独立游戏、低估有真实搜索需求的主流作品。因此：
+//   - 拉入 S：Hades（rank 40）、Ratchet & Clank: Rift Apart（rank 65）
+//   - 踢出 S→A：80 Days（rank 2）、A Monster's Expedition（rank 3）
+// 净效果 S 仍为 25，A 仍为 100（两进两出），B 不变。
+const MANUAL_OVERRIDES: Record<string, 'S' | 'A' | 'B'> = {
+  'hades-2018': 'S',
+  'ratchet-clank-rift-apart': 'S',
+  '80-days': 'A',
+  'a-monsters-expedition': 'A',
+};
 
 const S_SIZE = 25;
 const A_SIZE = 100;

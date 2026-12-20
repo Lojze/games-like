@@ -837,6 +837,40 @@ a {
   color: var(--color-frost);
 }
 
+/* ── 阶段二：决策型内容块（S 层 / A 层薄页）─────────────────── */
+.decision-block {
+  margin-top: 18px;
+}
+
+.decision-block__subtitle {
+  margin: 22px 0 8px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--color-frost);
+}
+
+.decision-block__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.decision-block__links a {
+  color: var(--color-mist);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.decision-block__links a:hover {
+  color: var(--color-neon);
+  border-color: var(--color-neon);
+}
+
 /* ── 响应式 ─────────────────────────────────────────────────── */
 @media (max-width: 900px) {
   .game-grid--popular {

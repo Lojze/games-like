@@ -45,6 +45,20 @@ interface Recommendation {
   reason: string;
 }
 
+/** 阶段二深做内容：来自 data/seo-deep.json，只对 S / A 薄页存在 */
+interface DeepContent {
+  tier: 'S' | 'A-major' | 'A-minor';
+  /** 扩写后的 Why 文案（按被推荐 slug 索引）；未深做页为空对象 */
+  why: Record<string, string>;
+  decide: {
+    forYou: string;
+    notForYou: string;
+    difference: string;
+  };
+  /** "If you liked X, also consider" 的站内 slug */
+  consider: string[];
+}
+
 interface EnrichedRecommendation {
   slug: string;
   name: string;
@@ -175,16 +189,29 @@ export async function getStaticPaths() {
       return {};
     }
   })();
+  // 阶段二深做内容（S 层 + A 层薄页）；文件缺失时为空对象，行为与阶段一一致。
+  type DeepFile = Record<string, DeepContent>;
+  const deepBySlug: DeepFile = (() => {
+    try {
+      return JSON.parse(
+        readFileSync(resolve(dataDir, 'seo-deep.json'), 'utf8'),
+      ) as DeepFile;
+    } catch {
+      return {};
+    }
+  })();
   const gameBySlug = new Map(games.map((game) => [game.slug, game]));
 
   return Object.entries(matches).map(([slug, recommendations]) => {
     const game = gameBySlug.get(slug);
     const ownFeelTags = feelTags[slug] ?? [];
     const quickAnswer = buildQuickAnswer(game?.name ?? slug, ownFeelTags);
+    const deep = deepBySlug[slug] ?? null;
 
     return {
       params: { slug },
       props: {
+        deep,
         // B 层长尾页保留内容与内链，但不进索引；S/A 层与缺省均保持可索引。
         noindex: tierBySlug[slug] === 'B',
         name: game?.name ?? slug,
@@ -222,7 +249,8 @@ export async function getStaticPaths() {
             hue: hueOf(rec.slug),
             feels: pickFeelTags(feelTags[rec.slug]),
             sharedTags: asStringArray(rec.shared_tags),
-            reason: reasons[slug]?.[rec.slug] ?? '',
+            // 深做页用扩写后的 Why；未深做页保持原 reasons.json 文案
+            reason: deep?.why?.[rec.slug] ?? reasons[slug]?.[rec.slug] ?? '',
             year: yearOf(other?.released),
             score: Number.isFinite(rec.score) ? rec.score : 0,
             fallbackIndex: i,
@@ -241,6 +269,7 @@ export async function getStaticPaths() {
 
 const {
   noindex,
+  deep,
   name,
   quickAnswer,
   ownFeelTags,
@@ -255,6 +284,7 @@ const {
   recommendations,
 } = Astro.props as {
   noindex: boolean;
+  deep: DeepContent | null;
   name: string;
   quickAnswer: string;
   ownFeelTags: string[];
@@ -422,6 +452,13 @@ const faqSchema = {
   ],
 };
 
+// 深做页的 "If you liked X, also consider" 内链：从 slug 反查真实游戏名
+const considerLinks = (deep?.consider ?? []).map((slug) => ({
+  slug,
+  name: recommendations.find((r) => r.slug === slug)?.name ?? slug,
+}));
+const hasDecide = Boolean(deep && (deep.decide.forYou || deep.decide.notForYou || deep.decide.difference));
+
 // 游戏名 / 文案若含 "</script>" 会提前闭合脚本标签，转义掉所有 < 再注入
 const serializeLd = (schema: unknown): string =>
   JSON.stringify(schema).replace(/</g, '\\u003c');
@@ -538,6 +575,59 @@ const faqJson = serializeLd(faqSchema);
       </p>
     </div>
   </section>
+
+  {
+    hasDecide && deep && (
+      <section class="seo-copy decision-block" aria-label="Is this game for you">
+        <div class="seo-copy__inner">
+          <h2 class="seo-copy__title">How to decide if {name} is for you</h2>
+          {deep.decide.forYou && <p>{deep.decide.forYou}</p>}
+          {deep.decide.notForYou && <p>{deep.decide.notForYou}</p>}
+
+          <h3 class="decision-block__subtitle">What {name} does that similar games don’t</h3>
+          {deep.decide.difference && <p>{deep.decide.difference}</p>}
+
+          {considerLinks.length > 0 && (
+            <>
+              <h3 class="decision-block__subtitle">If you liked {name}, also consider</h3>
+              <p>
+                These are other games picked for the same feeling as {name}. Each links to
+                its own list of feel-matched recommendations:
+              </p>
+              <ul class="decision-block__links">
+                {considerLinks.map((link) => (
+                  <li>
+                    <a href={`/games-like/${link.slug}`}>Games like {link.name}</a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    !hasDecide && deep && considerLinks.length > 0 && (
+      <section class="seo-copy decision-block decision-block--compact" aria-label="Also consider">
+        <div class="seo-copy__inner">
+          <h2 class="seo-copy__title">If you liked {name}, also consider</h2>
+          <p>
+            More games chosen for the same feeling as {name}, each with its own list of
+            feel-matched picks:
+          </p>
+          <ul class="decision-block__links">
+            {considerLinks.map((link) => (
+              <li>
+                <a href={`/games-like/${link.slug}`}>Games like {link.name}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
 
   <section id="faq" class="seo-copy faq-block" aria-label="Frequently asked questions">
     <div class="seo-copy__inner">
