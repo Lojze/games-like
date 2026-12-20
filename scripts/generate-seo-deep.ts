@@ -17,6 +17,24 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { DEEP_HOOKS } from '../config/seo-deep-content.ts';
+import {
+  hash32,
+  VariantPicker,
+  WHY_FIRST_BANDS,
+  WHY_MIDDLE_BANDS,
+  WHY_TAIL_BANDS,
+  FOR_YOU_LEAD,
+  FOR_YOU_LAND,
+  FOR_YOU_GENRE,
+  FOR_YOU_MECHANICS,
+  SCORE_LEAD,
+  NOT_FOR_YOU_LEAD,
+  NOT_FOR_YOU_FIT,
+  NOT_FOR_YOU_TAIL,
+  DIFF_LEAD,
+  DIFF_SHARE,
+  DIFF_END,
+} from '../config/seo-variants.ts';
 
 const ROOT = resolve(process.cwd());
 
@@ -62,6 +80,12 @@ const bySlug = new Map(games.map((g) => [g.slug, g]));
 const nameOf = (slug: string): string => bySlug.get(slug)?.name ?? slug;
 const words = (s: string): number => s.trim().split(/\s+/).filter(Boolean).length;
 
+// 阶段二补丁：一个共享的确定性变体选择器。调用方按 slug 排序遍历，
+// 保证同一槽位相邻页面不撞同一变体；hash 保证同一 slug 每次结果一致。
+const picker = new VariantPicker();
+const pick = (slug: string, slot: string, pool: readonly string[], salt = ''): string =>
+  pool[picker.pick(slug, slot, pool.length, salt)];
+
 // 体验短语：与 config/why-it-fits.ts 的 TAG_FLAVOR 同源，描述「感受」而非机制。
 // 只取前两条用于扩写，避免同一页 8 条推荐句子重复。
 const FLAVOR: Record<string, string[]> = {
@@ -91,45 +115,138 @@ const prettyTag = (tag: string): string => tag.replace(/-/g, ' ').replace(/\b\w/
 const lowerTag = (tag: string): string => prettyTag(tag).toLowerCase();
 const article = (word: string): string => (/^[aeiou]/i.test(word) ? 'an' : 'a');
 
-/** 内链块可见文本词数：标题 + 引导语 + 每条 "Games like {name}" 锚文本 */
-const considerLinksWords = (names: string[]): number => {
-  if (!names.length) return 0;
-  const lead = 'If you liked also consider More games chosen for the same feeling each with its own list of feel matched picks These are other games picked for the same feeling Each links to its own list of feel matched recommendations';
-  return words(lead) + names.reduce((sum, n) => sum + 2 + words(n), 0);
-};
+/**
+ * 一条 Why 的体验短语 {K}：按共享标签 + index 轮换，取自 FLAVOR 池（真实短语）。
+ * 与 why-it-fits.ts 的 buildFlavor 同源思路，保证内容主体来自真实标签而非编造。
+ */
+function flavorOf(sharedTags: string[], index: number): string {
+  const valid = sharedTags.filter((t) => FLAVOR[t] || FALLBACK);
+  if (!valid.length) return FALLBACK[index % FALLBACK.length];
+  const tag = valid[index % valid.length];
+  return (FLAVOR[tag] ?? FALLBACK)[index % 2];
+}
 
-/** 扩写一条 Why：原句 + 基于真实 shared_tags 的体验句，按句数目标截断 */
+/**
+ * 扩写一条 Why：首句（24 套模板池按 slug band 选，内容仍来自真实标签池）
+ * + 基于真实 shared_tags 的体验句，按句数目标截断。
+ *
+ * 阶段二补丁（去模板化）：
+ *   - 首句：从 WHY_FIRST_BANDS 的 3 个 band 中按 slug hash 选一个，同页 8 条
+ *     取该 band 的 8 套模板（index 0..7），同页不重复；跨页 band 不同则首句
+ *     集合完全不重叠，彻底消除逐字相同的完整句子。{A}/{B}/{K} 仍为真实数据。
+ *   - 中间句 / 尾句：从 WHY_MIDDLE / WHY_TAIL 变体池按 (slug, index) 选择。
+ */
 function expandWhy(
-  original: string,
+  sourceName: string,
+  recName: string,
   sharedTags: string[],
   targetSentences: number,
   index: number,
+  firstTemplates: readonly string[],
+  midTemplates: readonly string[],
+  tailTemplates: readonly string[],
 ): string {
-  const cleaned = original.trim();
-  if (!cleaned) return cleaned;
-  const sentences = [cleaned];
+  // 首句：24 套骨架按 slug band 选，体验短语 {K} 来自真实 sharedTags。
+  const firstTpl = firstTemplates[index % firstTemplates.length];
+  const first = firstTpl
+    .replaceAll('{A}', sourceName)
+    .replaceAll('{B}', recName)
+    .replaceAll('{K}', flavorOf(sharedTags, index))
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!first) return first;
+  const sentences = [first];
   const valid = sharedTags.filter((t) => FLAVOR[t] || FALLBACK);
   // 追加句上限：S/A-major 加 2 句（共 3 句），A-minor 只加 1 句（共 2 句），
   // 让 A-minor 的增量落在 150-200 词区间。
   const extra = targetSentences >= 5 ? 2 : 1;
-  // 第 2 句：挑一个共享标签的体验短语（按 index 轮换，避免同页重复）
+  // 第 2 句：挑一个共享标签的体验短语（按 index 轮换，避免同页重复），骨架走变体池
   if (valid.length >= 1 && extra >= 1) {
     const t0 = valid[index % valid.length];
     const f0 = (FLAVOR[t0] ?? FALLBACK)[index % 2];
-    sentences.push(`That shared ${prettyTag(t0)} streak shows up in ${f0}.`);
+    const midTpl = midTemplates[index % midTemplates.length];
+    sentences.push(midTpl.replace('{tag}', prettyTag(t0)).replace('{flavor}', f0));
   }
-  // 第 3 句：第二个标签 / 第二个体验短语（仅 S / A-major）
+  // 第 3 句：第二个标签 / 第二个体验短语（仅 S / A-major），骨架走变体池
   if (valid.length >= 2 && extra >= 2) {
     const t1 = valid[(index + 1) % valid.length];
     const f1 = (FLAVOR[t1] ?? FALLBACK)[(index + 1) % 2];
-    sentences.push(`You get ${f1} here too, which is why the two sit so close together on this list.`);
+    const tailTpl = tailTemplates[index % tailTemplates.length];
+    sentences.push(tailTpl.replace('{flavor}', f1));
   }
   return sentences.join(' ');
 }
 
-/** "If you liked X, also consider"：取 matches 的第 2/3/4 位（第 1 位已被 FAQ 占用） */
-function buildConsider(slug: string): string[] {
-  return (matches[slug] ?? []).slice(1, 4).map((r) => r.slug).filter((s) => s !== slug);
+/**
+ * 阶段二补丁（内链修复）：批量构造 S 层 25 页的 consider。
+ *
+ * 目标（全部经离线规划脚本验证）：
+ *   - 每个 S 页 3 条，至少 1 条指向 A-major（7 个 A-major 各恰好 1 条 S 入链）；
+ *   - 25 个 S 页各至少 1 条 S 层入链（零入链清零），且与出链页 feel 相关；
+ *   - bastion 至少 1 入 1 出，出链指向 S 层；
+ *   - half-life-2 / grindstone-2 / year-walk 各 ≥1 条 S 入链。
+ *
+ * 做法：feel 重叠度作为相关性度量，贪心分配 A-major owner 与入链 donor，
+ * 每个 S 页 = [A-major 或自然推荐] + [承担的入链补给] + [feel 最相关 S 页]。
+ * 全部按 slug 排序遍历，结果确定可复现。
+ */
+function buildConsiderAll(sTier: Set<string>, aMajor: Set<string>): Record<string, string[]> {
+  const S = [...sTier].sort((a, b) => a.localeCompare(b));
+  const AM = [...aMajor].sort((a, b) => a.localeCompare(b));
+  const sim = (a: string, b: string): number => {
+    const fa = new Set(feelTags[a] ?? []);
+    return (feelTags[b] ?? []).filter((t) => fa.has(t)).length;
+  };
+  const rank = (target: string, from: string[]): string[] =>
+    [...from].filter((s) => s !== target).sort((a, b) => sim(target, b) - sim(target, a) || a.localeCompare(b));
+
+  // 1) A-major owner：每个 A-major 分配给 feel 最相关、且尚未承担的 S 页
+  const amOwner: Record<string, string> = {};
+  const amOfS: Record<string, string[]> = {};
+  for (const am of AM) {
+    const owner = rank(am, S).find((s) => !Object.values(amOwner).includes(s)) ?? rank(am, S)[0];
+    if (!owner) continue;
+    amOwner[am] = owner;
+    (amOfS[owner] ||= []).push(am);
+  }
+
+  // 2) 入链 donor：每个 S 页分配一个 feel 最相关、非自身、负载最轻的 donor
+  const donorOf: Record<string, string> = {};
+  const donorLoad: Record<string, number> = {};
+  for (const z of S) {
+    const ranked = rank(z, S);
+    const donor = ranked.find((s) => s !== z && (donorLoad[s] ?? 0) === 0) ?? ranked.find((s) => s !== z);
+    if (!donor) continue;
+    donorOf[z] = donor;
+    donorLoad[donor] = (donorLoad[donor] ?? 0) + 1;
+  }
+
+  // 3) 组装每页 3 条
+  const outMap: Record<string, string[]> = {};
+  for (const s of S) {
+    const arr: string[] = [];
+    const ownedAm = amOfS[s] ?? [];
+    if (ownedAm.length) arr.push(ownedAm[0]);
+    else {
+      const natural = (matches[s] ?? []).slice(1, 4).map((r) => r.slug).find((t) => t !== s);
+      if (natural) arr.push(natural);
+    }
+    for (const z of S.filter((z) => donorOf[z] === s)) {
+      if (!arr.includes(z) && z !== s) arr.push(z);
+    }
+    for (const e of [...rank(s, S), ...(matches[s] ?? []).slice(1, 4).map((r) => r.slug), ...AM]) {
+      if (arr.length >= 3) break;
+      if (e !== s && !arr.includes(e)) arr.push(e);
+    }
+    outMap[s] = arr.slice(0, 3);
+  }
+  // bastion 保底：出链至少 1 条指向 S 层
+  const b = outMap['bastion'];
+  if (b && !b.some((t) => sTier.has(t))) {
+    const cand = rank('bastion', S).find((t) => !b.includes(t));
+    if (cand) b[b.length - 1] = cand;
+  }
+  return outMap;
 }
 
 interface DeepResult {
@@ -154,7 +271,12 @@ const S = new Set(
 const MAJOR = new Set(A_THIN_MAJOR);
 const MINOR = new Set(A_THIN_MINOR);
 
-for (const [slug, { hook }] of Object.entries(ALL_HOOKS)) {
+// 阶段二补丁：按 slug 排序遍历，保证 VariantPicker 的「相邻页面顺延」是确定性的。
+const sortedHooks = Object.entries(ALL_HOOKS).sort(([a], [b]) => a.localeCompare(b));
+// 内链修复：一次性规划 S 层 25 页的 consider，主循环内查表
+const considerMap = buildConsiderAll(S, MAJOR);
+
+for (const [slug, { hook }] of sortedHooks) {
   const game = bySlug.get(slug);
   if (!game || !(matches[slug] ?? []).length) continue;
 
@@ -166,29 +288,46 @@ for (const [slug, { hook }] of Object.entries(ALL_HOOKS)) {
   const genres = (game.genres ?? []).slice(0, 3).join(', ');
   const year = typeof game.released === 'string' ? game.released.slice(0, 4) : '';
   const meta = typeof game.metacritic === 'number' ? game.metacritic : null;
-  const consider = buildConsider(slug);
-  const considerNames = consider.map(nameOf);
+  // S 层用修复后的内链规划；A 层薄页保持原 matches 逻辑（不动）
+  const consider = S.has(slug)
+    ? (considerMap[slug] ?? [])
+    : (matches[slug] ?? []).slice(1, 4).map((r) => r.slug).filter((s) => s !== slug);
+  // Why 骨架 band：按 slug hash 选 3 个 band 之一，首句/中间句/尾句共用同一 band。
+  // 同页 8 条取该 band 的 8 套模板（index 0..7 互不重复）；
+  // 跨页 band 不同则三处骨架集合完全不重叠，彻底消除逐字相同的完整句子。
+  const whyBand = hash32(`${slug}::whyFirst::first`) % WHY_FIRST_BANDS.length;
+  const firstTemplates = WHY_FIRST_BANDS[whyBand];
+  const midTemplates = WHY_MIDDLE_BANDS[whyBand];
+  const tailTemplates = WHY_TAIL_BANDS[whyBand];
 
-  // Why 扩写：保留原句，追加体验句
+  // Why 扩写：首句/中间句/尾句骨架按 band 选，内容主体仍为真实数据
   const why: Record<string, string> = {};
   (matches[slug] ?? []).forEach((rec, i) => {
-    const original = reasons[slug]?.[rec.slug] ?? '';
-    why[rec.slug] = expandWhy(original, rec.shared_tags ?? [], targetSentences, i);
+    const recName = nameOf(rec.slug);
+    why[rec.slug] = expandWhy(name, recName, rec.shared_tags ?? [], targetSentences, i, firstTemplates, midTemplates, tailTemplates);
   });
 
-  // 决策块 1：适合谁 / 不适合谁
-  const scoreLine = meta ? ` It holds a Metacritic score of ${meta}${year ? ` and was released in ${year}` : ''}.` : (year ? ` It was released in ${year}.` : '');
-  const forYou = `${name} is ${hook}. If your idea of a good session leans on ${feelNames || 'a strong sense of mood'}, this is the kind of game that tends to land. In plain genre terms it sits in ${genres || 'its own niche'}, so expect the experience to be shaped as much by atmosphere as by mechanics.${scoreLine}`;
+  // 决策块 1：适合谁 / 不适合谁（骨架走变体池，hook / feel / 体裁 / 评分数据不改）
+  const scoreLine = meta
+    ? ` ${pick(slug, 'scoreLead', SCORE_LEAD)} ${meta}${year ? ` and was released in ${year}` : ''}.`
+    : (year ? ` It was released in ${year}.` : '');
+  const forYou =
+    `${name} is ${hook}. ` +
+    `${pick(slug, 'fyLead', FOR_YOU_LEAD)} ${feelNames || 'a strong sense of mood'}, ${pick(slug, 'fyLand', FOR_YOU_LAND)}. ` +
+    `${pick(slug, 'fyGenre', FOR_YOU_GENRE, 'genre')} ${genres || 'its own niche'}, ${pick(slug, 'fyMech', FOR_YOU_MECHANICS)}.${scoreLine}`;
+  const nfLeadTpl = pick(slug, 'nfLead', NOT_FOR_YOU_LEAD, (feels[0] ?? '').toLowerCase());
   const notForYou = feels.length
-    ? `On the other hand, if you would rather avoid ${lowerTag(feels[0])} games, or you want something defined purely by ${genres || 'a single mechanic'}, this may not be the closest fit. The picks below cover other corners of the same feeling.`
+    ? `${nfLeadTpl.replace('{feel}', lowerTag(feels[0]))} ${genres || 'a single mechanic'}, ${pick(slug, 'nfFit', NOT_FOR_YOU_FIT)}. ${pick(slug, 'nfTail', NOT_FOR_YOU_TAIL)}`
     : `If you are looking for something defined purely by ${genres || 'a single mechanic'}, the picks below may suit you better than this page.`;
 
-  // 决策块 2：与相似游戏的差异（基于 hook + 真实 feel）
+  // 决策块 2：与相似游戏的差异（hook + 真实 feel 数据不改，骨架走变体池）
   const topName = nameOf((matches[slug] ?? [])[0]?.slug ?? '');
   const firstFeel = feels[0] ? lowerTag(feels[0]) : 'similar';
+  const diffLeadTpl = pick(slug, 'diffLead', DIFF_LEAD);
+  const diffShareTpl = pick(slug, 'diffShare', DIFF_SHARE);
   const difference = topName && topName !== name
-    ? `What ${name} brings that ${topName} does not is its particular focus: ${hook}. Both games share ${article(firstFeel)} ${firstFeel} outlook, but the way ${name} delivers it gives this page its own character rather than a duplicate of the list next door.`
-    : `What sets ${name} apart is its particular focus: ${hook}. That is the detail to weigh when you compare it with the other games on this page.`;
+    ? `${diffLeadTpl.replace('{A}', name).replace('{B}', topName)} ${hook}. ${diffShareTpl.replace('{article}', article(firstFeel)).replace('{feel}', firstFeel).replace('{A}', name)} ${pick(slug, 'diffEnd', DIFF_END)}.`
+    : `${diffLeadTpl.replace('{A}', name).replace('{B}', 'similar games')} ${hook}. ${diffShareTpl.replace('{article}', article(firstFeel)).replace('{feel}', firstFeel).replace('{A}', name)} ${pick(slug, 'diffEnd', DIFF_END)}.`;
 
   // A-minor 按 A 层标准：不加三个决策块，只保留 Why 扩写 + If you liked 内链。
   // decide 置空，渲染层据此只输出内链块，不输出决策块。
@@ -196,17 +335,17 @@ for (const [slug, { hook }] of Object.entries(ALL_HOOKS)) {
     ? { forYou: '', notForYou: '', difference: '' }
     : { forYou, notForYou, difference };
 
-  // 新增词数 = 决策块可见文本（S/A-major）+ 内链块可见文本 + Why 扩写增量；
-  // 内链锚文本统一按 "Games like {name}" 计，与页面渲染一致。
+  // 阶段二补丁（词数口径修正）：wordCount = 页面独有的真实可见正文
+  //   = 三块可见文本（S/A-major）+ 8 条扩写后的 Why 全文。
+  // 不再计入内链块的标题 / 引导语 / "Games like X" 锚文本（那是导航，不是独有正文）。
+  // 与页面实际渲染一致：Why 卡片正文完整可见，故按全文计，不按相对原句的增量计。
   const decideWords = tier === 'A-minor'
     ? 0
     : words(forYou) + words(notForYou) + words(difference);
-  const considerBlockWords = considerLinksWords(considerNames); // 标题+引导语+锚文本
-  const originalWhyWords = Object.values(reasons[slug] ?? {}).reduce((sum, w) => sum + words(w), 0);
   const expandedWhyWords = Object.values(why).reduce((sum, w) => sum + words(w), 0);
-  const addedWhyWords = Math.max(0, expandedWhyWords - originalWhyWords);
-  const wordCount = decideWords + considerBlockWords + addedWhyWords; // 新增独有文本量
-  const totalWordCount = wordCount + originalWhyWords; // 含原有 Why 的全量
+  const wordCount = decideWords + expandedWhyWords; // 剔除内链块后的真实可见正文
+  const originalWhyWords = Object.values(reasons[slug] ?? {}).reduce((sum, w) => sum + words(w), 0);
+  const totalWordCount = wordCount + originalWhyWords; // 保留字段兼容（含基线，非验收口径）
 
   out[slug] = { tier, why, decide, consider, wordCount, totalWordCount };
 }
